@@ -1,120 +1,582 @@
-(() => {
-  const roles = [
-    {company:'Google', title:'Google', role:'Software Engineer · AI Observability', date:'Dec 2026 – Present', short:'Dec 2026 – Present', description:'Understanding how AI systems behave.', key:'next', color:'#f7f8fa', accent:'#b4c8ff', ink:'#24282e', ambient:'#151820', brand:'google'},
-    {company:'Coursera', title:'Coursera', role:'Software Engineer', date:'Jan 2026 – Dec 2026', short:'Jan 2026 – Dec 2026', description:'Subscriptions. Coupons. Commerce.', key:'platforms', color:'#0056d2', accent:'#a6caff', ink:'#ffffff', ambient:'#10182a', brand:'coursera'},
-    {company:'Amazon', title:'Amazon', role:'Software Development Engineer', date:'Jun 2024 – Jan 2026', short:'Jun 2024 – Jan 2026', description:'Video advertising. Data at scale.', key:'scale', color:'#232f3e', accent:'#ffad42', ink:'#ffffff', ambient:'#131820', brand:'amazon'},
-    {company:'Internships', title:'Internships', role:'Software engineering', date:'Jun 2021 – Sep 2023', short:'Amazon · GA · Cardea', description:'Smart homes. Aircraft. Lab instruments.', key:'internships', color:'#d2cdc3', accent:'#d2cdc3', ink:'#32312d', ambient:'#1a1917', brand:'internships'},
-    {company:'UC San Diego', title:'Computer Science', role:'Education', date:'Sep 2021 – Dec 2023', short:'Education', description:'B.S. at UC San Diego.', key:'education', color:'#182b49', accent:'#ffcd00', ink:'#ffffff', ambient:'#111925', brand:'ucsd'},
-    {company:'Clarity Networth', title:'Clarity Networth', role:'Personal project', date:'', short:'Personal project', description:'Net worth. Cash flow. One place.', key:'project', color:'#d5e6c6', accent:'#badb9f', ink:'#294c27', ambient:'#151d13', image:'images/clarity-networth-demo.png', brand:'clarity'}
-  ];
-  const world=document.querySelector('#gallery-world'), viewport=document.querySelector('#gallery-viewport'), index=document.querySelector('#experience-index'), camera=document.querySelector('#gallery-camera');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let active=0, down=null, pointerFrame=0, pendingX=0, pendingY=0;
-  roles.forEach((role,i)=>{
-    const panel=document.createElement('article');
-    panel.className='experience-panel'+(role.image?' project-panel':'')+(role.profile?' profile-panel':'');panel.style.setProperty('--tile',role.color);panel.style.setProperty('--tile-ink',role.ink);panel.style.setProperty('--brand-accent',role.accent);panel.dataset.index=i;panel.dataset.brand=role.brand;panel.dataset.flipped='false';panel.setAttribute('aria-label',`${role.company}, ${role.role}, ${role.date}`);
-    const title=role.title;
-    const logos={google:'google-logo.png',coursera:'coursera-logo-white.svg',amazon:'amazon-logo.png',ucsd:'ucsd-logo-white.svg'};
-    const logo=logos[role.brand]?`<img class="company-logo company-logo-${role.brand}" src="images/${logos[role.brand]}" alt="${role.company} logo">`:role.brand==='internships'?'<div class="internship-marks" aria-label="Amazon, General Atomics, Cardea Bio"><img src="images/amazon-logo.png" alt="Amazon"><img src="images/general-atomics-logo.svg" alt="General Atomics"><span>Cardea Bio</span></div>':'';
-    const preview=logos[role.brand]?`<img class="preview-logo preview-logo-${role.brand}" src="images/${logos[role.brand]}" alt="${role.company}">`:role.profile?'<img class="preview-avatar" src="images/about-image.jpg" alt="Tyler Le">':role.key==='project'?'<img class="preview-icon" src="images/clarity-icon.svg" alt="Clarity">':'<span>Internships</span>';
-    panel.dataset.storyKey=role.key;
-    panel.innerHTML=`<div class="panel-flipper"><i class="card-edge card-edge-right" aria-hidden="true"></i><i class="card-edge card-edge-left" aria-hidden="true"></i><i class="card-edge card-edge-bottom" aria-hidden="true"></i><i class="card-edge card-edge-top" aria-hidden="true"></i><div class="panel-face panel-front panel-content"><div class="panel-meta"><span>${role.role}</span><span>${role.date}</span></div><h2 class="panel-title">${title}</h2><p class="panel-description">${role.description}</p><button class="panel-flip" type="button" aria-label="Flip ${role.company} card to read its overview"><span class="flip-desktop">${role.profile?'About me':'Click to flip'}</span><span class="flip-touch">${role.profile?'About me':'Tap to flip'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9a7 7 0 1 0 0 7M19 4v5h-5"/></svg></button>${role.image?`<figure class="project-preview"><img src="${role.image}" alt="Clarity Networth dashboard showing sanitized demo accounts and net worth"><figcaption>Demo data</figcaption></figure><div class="project-tabs" role="group" aria-label="Clarity product preview"><button type="button" data-preview="networth" aria-pressed="true">Net worth</button><button type="button" data-preview="cashflow" aria-pressed="false">Cash flow</button><button type="button" data-preview="investments" aria-pressed="false">Investments</button></div>`:logo}${role.profile?'<img class="profile-photo" src="images/about-image.jpg" alt="Tyler Le"><button class="profile-project" type="button" data-card-project>View personal project ↗</button>':''}<div class="preview-brand" aria-hidden="true">${preview}</div>${role.brand==='clarity'?'<img class="clarity-brand-icon" src="images/clarity-icon.svg" alt="">':''}</div><div class="panel-face panel-back panel-content" aria-hidden="true"><div class="back-heading"><h2>${role.company}</h2><button class="flip-back" type="button" aria-label="Flip ${role.company} card back to front">Flip back <span aria-hidden="true">↶</span></button></div><p class="back-role">${role.role}</p><div class="back-overview">${cardBackMarkup(role.key)}</div><a class="back-resume" href="files/Tyler_Le_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a></div></div>`;
-    panel.addEventListener('click',e=>{
-      if(viewport.dataset.dragged==='true')return;
-      if(active!==i){select(i);return;}
-      if(e.target.closest('[data-card-project]')){select(roles.findIndex(item=>item.key==='project'));return;}
-      if(e.target.closest('[data-preview]')){const button=e.target.closest('[data-preview]');const files={networth:'clarity-networth-demo.png',cashflow:'clarity-cash-flow-demo.png',investments:'clarity-investments-demo.png'};panel.querySelector('.project-preview img').src='images/'+files[button.dataset.preview];panel.querySelector('.project-preview img').alt='Clarity '+button.textContent+' screen using demo data';panel.querySelectorAll('[data-preview]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));return;}
-      if(e.target.closest('.flip-back')){flip(panel,false,e.detail===0);return;}
-      if((!e.target.closest('a,button')&&!window.getSelection()?.toString())||e.target.closest('.panel-flip'))flip(panel,panel.dataset.flipped!=='true',e.detail===0||!!e.target.closest('button'));
+import {driveStep,touchDrive} from './driving.js?v=coast-3';
+import {createDistrict,toAtlas} from './district.js?v=coast-2';
+import {width, height, createRoad, drawCar} from './map-art.js?v=coast-2';
+
+const previewControls = document.querySelector('.preview-controls');
+const previewLink = document.querySelector('.preview-image');
+const previewImage = previewLink.querySelector('img');
+const previewButtons = previewControls.querySelectorAll('[data-preview]');
+
+previewControls.hidden = false;
+previewControls.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-preview]');
+  if (!button || button.getAttribute('aria-pressed') === 'true') return;
+
+  const source = 'images/' + button.dataset.preview;
+  const view = button.textContent.toLowerCase();
+  previewImage.src = source;
+  previewImage.alt = 'Clarity ' + view + ' screen using demo data';
+  previewLink.href = source;
+  previewLink.setAttribute('aria-label', 'Open full Clarity ' + view + ' screenshot');
+  for (const item of previewButtons) {
+    item.setAttribute('aria-pressed', String(item === button));
+  }
+});
+
+const drive = document.querySelector('.drive');
+const map = drive.querySelector('.map');
+const art = map.querySelector('.map-art');
+const world = map.querySelector('.map-world');
+const vehicle = map.querySelector('.map-vehicle');
+const ctx = vehicle.getContext('2d');
+const bubble = document.querySelector('.map-notes');
+const notes = [...bubble.querySelectorAll('.stop-note')];
+const routeLinks = [...drive.querySelectorAll('.route-list a')];
+const destinations = map.querySelector('.map-stops');
+const controls = drive.querySelector('.drive-controls');
+const buttons = [...controls.querySelectorAll('[data-control]')];
+const nextButton = drive.querySelector('.next-stop');
+const closeButton = bubble.querySelector('.close-note');
+const viewSwitch = map.querySelector('.view-switch');
+const progress = drive.querySelector('.route-progress');
+const itinerary = drive.querySelector('.itinerary');
+const routeToggle = drive.querySelector('.route-toggle');
+const status = drive.querySelector('.stop-status');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const streetCanvas = map.querySelector('.street-view');
+const readButton = map.querySelector('.read-stop');
+
+function startMap() {
+  const road = createRoad();
+  const district = createDistrict(road);
+  const stops = district.campuses;
+  const links = [...routeLinks];
+  const pressed = new Map();
+  const keyControls = {
+    ArrowUp: 'forward', w: 'forward', ArrowDown: 'reverse', s: 'reverse',
+    ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ' ': 'hop', b: 'brake', ControlLeft:'brake',
+  };
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const title = (stop) => document.getElementById(stop.id).querySelector('h3').textContent;
+  const fromHash = () => stops.find(({id}) => id === (['#internships','#amazon-intern'].includes(location.hash) ? 'amazon' : location.hash.slice(1)));
+  let active = fromHash() ?? stops[0];
+  let position = active.at;
+  const car = {...district.roadPose(position),offroad:false};
+  let waypoints = [];
+  let joinAt = position;
+  let instantCamera = true;
+  const visited = new Set();
+  let speed = 0;
+  let tapPedal=0;
+  let parked = true;
+  let target = null;
+  let street = null;
+  let follow = false;
+  let nearby = null;
+  let jump = 0, lift = 0;
+  let lookAngle=0,zoom=1,mouseOrbit=null,touchTarget=null,touchCanHop=false,twoFinger=null;
+  const fingers=new Map();
+  let frame = 0;
+  let lastTime = 0;
+  let steerAngle = 0;
+  let scale = 1;
+  let viewX = 0, viewY = 0;
+  let carX = 0, carY = 0;
+  let sceneWidth = 0, sceneHeight = 0;
+
+  for (const stop of stops) {
+    const pin = toAtlas(stop);
+    const x=pin.x, y=pin.y;
+    const link = document.createElement('a');
+    link.href = '#' + stop.id;
+    link.setAttribute('aria-label', title(stop));
+    const label=document.createElement('span');
+    label.textContent=title(stop);
+    link.append(label);
+    for (const [key, value] of Object.entries({x:x/width, y:y/height})) {
+      link.style.setProperty('--' + key, value * 100 + '%');
+    }
+    destinations.append(link);
+    links.push(link);
+  }
+
+  function displayTarget(stop) {
+    target = stop;
+    for (const link of links) link.toggleAttribute('data-target', link.hash === '#' + stop?.id);
+  }
+
+  function hideNote() {
+    if (bubble.contains(document.activeElement)) map.focus({preventScroll: true});
+    bubble.hidden = true;
+    readButton.setAttribute('aria-expanded','false');
+    positionMarker();
+  }
+
+  function positionMarker() {
+    if (!nearby || !sceneWidth) { readButton.hidden=true; return; }
+    const anchor=district.infoAnchor(nearby,car);
+    if(follow && street){
+      const p=street.project(anchor);
+      carX=p.x;carY=p.y;
+      if(!p.visible || p.x<8 || p.x>sceneWidth-8 || p.y<12 || p.y>sceneHeight-12){readButton.hidden=true;return;}
+    }else{
+      const anchor=toAtlas(nearby.gate);
+      carX=anchor.x*scale+viewX; carY=anchor.y*scale+viewY;
+    }
+    readButton.hidden=!bubble.hidden;
+    const inset=Math.max(40,readButton.offsetWidth/2+3);
+    readButton.style.left=clamp(carX,inset,sceneWidth-inset)+'px';
+    readButton.style.top=clamp(carY,22,sceneHeight-22)+'px';
+  }
+
+  function placeNote() {
+    if (bubble.hidden) return;
+    const gap=10,w=bubble.offsetWidth,h=bubble.offsetHeight;
+    const x=Number.isFinite(carX)?carX:sceneWidth/2;
+    const y=Number.isFinite(carY)?carY:sceneHeight/2;
+    const above=y>h+44 || y>sceneHeight*0.58;
+    const left=clamp(x-w/2,gap,sceneWidth-w-gap);
+    bubble.style.left=left+'px';
+    bubble.style.top=clamp(above?y-h+8:y+14,56,Math.max(56,sceneHeight-h-75))+'px';
+    bubble.style.setProperty('--tail',clamp(x-left-8,9,w-25)+'px');
+    bubble.toggleAttribute('data-above',above);
+  }
+
+  function paint(dt=0) {
+    if (follow && street) {
+      street.render(car,{steering:steerAngle,speed,jump,lookAngle,zoom,dt,instant:instantCamera,
+        animate:!motion.matches,exhibit:parked?nearby:null});
+      instantCamera=false;
+    } else {
+      if(street)street.renderAtlas();
+      const pose=toAtlas(car);
+      viewX=(sceneWidth-width*scale)/2;
+      viewY=(sceneHeight-height*scale)/2;
+      world.style.transform='translate3d('+viewX+'px,'+viewY+'px,0)';
+      vehicle.style.left=(pose.x/width*100)+'%';
+      vehicle.style.top=(pose.y/height*100)+'%';
+      drawCar(ctx,Math.atan2(Math.cos(car.yaw)/(0.215*0.64),Math.sin(car.yaw)/0.145),parked,-Math.sign(steerAngle));
+    }
+    positionMarker();
+    placeNote();
+  }
+
+  function resize() {
+    if(sceneWidth!==map.clientWidth || sceneHeight!==map.clientHeight)instantCamera=true;
+    sceneWidth = map.clientWidth;
+    sceneHeight = map.clientHeight;
+    if (!sceneWidth || !sceneHeight) return;
+    if(street)street.resize(sceneWidth,sceneHeight);
+    if (follow && street) {
+      paint();
+      return;
+    }
+    scale = Math.min(sceneWidth / width, sceneHeight / height);
+    world.style.width = (width * scale) + 'px';
+    const size = 96 * Math.max(0.58, scale);
+    const resolution = Math.ceil(size * Math.min(devicePixelRatio, 2));
+    vehicle.style.width = vehicle.style.height = size + 'px';
+    vehicle.width = vehicle.height = resolution;
+    ctx.setTransform(resolution / 96, 0, 0, resolution / 96, 0, 0);
+    paint();
+  }
+
+  function updateView() {
+    cancelGestures(); instantCamera=true;
+    map.dataset.view = follow ? 'street' : 'overview';
+    streetCanvas.hidden = !street;
+    map.toggleAttribute('data-live-atlas',Boolean(street && !follow));
+    viewSwitch.setAttribute('aria-pressed', String(follow));
+    viewSwitch.querySelector('.view-label').textContent = follow ? 'Full map' : 'Street view';
+    resize();
+    if(follow)requestFrame();
+  }
+
+  function setActive(stop) {
+    active = stop;
+    street?.setGuide(stop.id);
+    visited.add(stop.id);
+    for (const link of links) {
+      link.toggleAttribute('data-visited',visited.has(link.hash.slice(1)));
+      if (link.hash === '#' + stop.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    progress.textContent = visited.size + ' / ' + stops.length;
+    progress.title = visited.size + ' campuses discovered';
+    nextButton.title = 'Drive to ' + title(stops[(stops.indexOf(stop) + 1) % stops.length]);
+  }
+
+  function updateNearby() {
+    const stop = district.nearby(car);
+    if (stop === nearby) return;
+    nearby = stop;
+    hideNote();
+    if (stop) {
+      setActive(stop);
+      readButton.setAttribute('aria-label','Experience at ' + title(stop));
+
+    }
+  }
+
+  function openNote() {
+    if (!nearby) return;
+    // Examining a marker is explicit. Give the visitor time to read, even if
+    // the car was still coasting when they selected it.
+    resetInput();
+    displayTarget(null);
+    waypoints=[];
+    for (const note of notes) note.hidden = note.id !== nearby.id;
+    bubble.hidden = false;
+    readButton.hidden = true;
+    readButton.setAttribute('aria-expanded','true');
+    placeNote();
+    closeButton.focus({preventScroll:true});
+  }
+
+  function park(stop, announce=true, cut=true) {
+    position = stop.at;
+    Object.assign(car,district.roadPose(position),{offroad:false});
+    waypoints=[];
+    instantCamera=cut;
+    parked = true;
+    speed = steerAngle = jump = lift = 0;
+    tapPedal=0;
+    displayTarget(null);
+    map.classList.remove('is-driving');
+    updateNearby();
+    setActive(stop);
+    if(cut)paint();
+    if (announce) status.textContent = 'Arrived at ' + title(stop) + '.';
+  }
+
+  function depart() {
+    parked = false;
+    hideNote();
+    map.classList.add('is-driving');
+  }
+
+  const held = (name) => [...pressed.values()].includes(name);
+  function pedalDirection(){
+    let direction=0;
+    for(const control of pressed.values()){
+      if(control==='forward')direction=1;
+      if(control==='reverse')direction=-1;
+    }
+    return direction;
+  }
+
+  function requestFrame() {
+    if (!frame && !document.hidden) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function guidedStep(dt) {
+    const point=waypoints[0];
+    const lanePose=district.roadPose(position);
+    // Convert distance along the atlas curve to metres on the ground.
+    const next=district.roadPose(position+1);
+    const metres=Math.max(0.10,Math.hypot(next.x-lanePose.x,next.z-lanePose.z));
+    const remaining=road.wrap(target.at-position)*metres;
+    const desired=point?8:Math.min(24,Math.max(3,Math.sqrt(25*remaining)));
+    speed+=clamp(desired-speed,-15*dt,12*dt);
+    const step=speed*dt;
+    steerAngle*=Math.exp(-dt*9);
+    if(point){
+      const dx=point.x-car.x,dz=point.z-car.z,dist=Math.hypot(dx,dz);
+      if(dist>0.04)car.yaw=Math.atan2(dx,dz);
+      if(step>=dist){
+        car.x=point.x;car.z=point.z;waypoints.shift();
+        if(!waypoints.length)position=joinAt;
+      }else{
+        car.x+=dx*step/dist;car.z+=dz*step/dist;
+      }
+    }else if(remaining<=step+0.02){
+      park(target,true,false);
+    }else{
+      position=road.wrap(position+step/metres);
+      Object.assign(car,district.roadPose(position),{offroad:false});
+    }
+  }
+
+  function manualStep(dt,throttle,steering) {
+    const roadPoint=district.closestRoad(car);
+    position=roadPoint.at;
+    const centre=district.roadPose(position,0);
+    car.offroad=Math.hypot(centre.x-car.x,centre.z-car.z)>4.4;
+    const steps=Math.max(1,Math.ceil(dt*90)),h=dt/steps;
+    for(let i=0;i<steps;i++){
+      const next=driveStep({yaw:car.yaw,speed,wheel:steerAngle,throttle,steering,
+        brake:held('brake'),offroad:car.offroad,
+        dt:h});
+      speed=next.speed;steerAngle=next.wheel;car.yaw=next.yaw;
+      if(speed){
+        if(parked)depart();
+        const step=speed*h;
+        district.move(car,Math.sin(car.yaw)*step,Math.cos(car.yaw)*step);
+      }
+      if(street)speed=street.moveLetters(car,speed,h,jump,false,Boolean(throttle));
+    }
+
+  }
+
+  function tick(now) {
+    frame=0;
+    if(document.hidden)return;
+    const ambient=follow && street && !motion.matches && !document.querySelector('.game-panel:popover-open');
+    if(ambient && !street.moving && !target && !speed && !pressed.size && !tapPedal && !touchTarget && !mouseOrbit && !twoFinger && !lift && !jump && now-lastTime<1000/24){
+      frame=requestAnimationFrame(tick);return;
+    }
+    const dt=clamp((now-lastTime)/1000,0,.08);
+    if(!dt){frame=requestAnimationFrame(tick);return;}
+    lastTime=now;
+    if(lift||jump){
+      lift-=12*dt;jump=Math.max(0,jump+lift*dt);
+      if(!jump)lift=0;
+    }
+    let throttle=pedalDirection()||tapPedal;
+    let steering=Number(held('left'))-Number(held('right'));
+    tapPedal=0;
+    if(touchTarget && !touchCanHop && street && follow){
+      const point=street.groundUnderPointer(touchTarget.x,touchTarget.y,car);
+      if(point)({throttle,steering}=touchDrive(car.yaw,point.x-car.x,point.z-car.z));
+    }
+    if(target){guidedStep(dt);street?.moveLetters(car,speed,dt,jump,true);}
+    else if(speed||throttle||steering||street?.looseBlocks||Math.abs(steerAngle)>0.003) manualStep(dt,throttle,steering);
+    updateNearby();
+    paint(dt);
+    if(ambient||touchTarget||jump||lift||target||speed||throttle||steering||street?.looseBlocks||follow&&street?.moving||Math.abs(steerAngle)>0.015)frame=requestAnimationFrame(tick);
+  }
+
+  function setRouteOpen(open) {
+    itinerary.toggleAttribute('data-open',open);
+    routeToggle.setAttribute('aria-expanded',String(open));
+  }
+
+  function driveTo(stop) {
+    if (!stop) return;
+    if (itinerary.hasAttribute('data-open')) {
+      if (itinerary.contains(document.activeElement)) routeToggle.focus({preventScroll:true});
+      setRouteOpen(false);
+    }
+    if (street && !follow && !motion.matches) {
+      follow = true;
+      updateView();
+    }
+    if (motion.matches || (parked && stop === active)) {
+      park(stop);
+      return;
+    }
+    depart();
+    const join=district.closestRoad(car);
+    const path=district.returnPath(car,join);
+    // A tight parking spot can enclose the planner's grid cell. An explicit
+    // destination choice still works as direct travel in that case.
+    if(!path){park(stop);return;}
+    joinAt=join.at;
+    waypoints=path;
+    position=join.at;
+    speed=Math.max(0,speed);
+    displayTarget(stop);
+    requestFrame();
+  }
+
+  function updateButtons() {
+    for (const button of buttons) button.toggleAttribute('data-held', held(button.dataset.control));
+  }
+
+  function press(source, control) {
+    if (pressed.has(source)) return;
+    if (!bubble.hidden && ['forward','reverse'].includes(control)) hideNote();
+    pressed.set(source, control);
+    updateButtons();
+    if (control === 'hop' && !motion.matches && !lift && !jump && follow) lift = 4.7;
+    if (control !== 'hop') {displayTarget(null);waypoints=[];}
+    if(control==='forward' || control==='reverse')tapPedal=pedalDirection();
+    requestFrame();
+  }
+
+  function release(source) {
+    pressed.delete(source);
+    updateButtons();
+  }
+
+  function resetInput() {
+    cancelGestures();
+    pressed.clear();
+    speed = steerAngle = 0;
+    tapPedal=0;
+    updateButtons();
+  }
+
+  for (const link of links) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      driveTo(stops.find(({id}) => link.hash === '#' + id));
     });
-    world.append(panel);setBackLink(panel,role.key);
-    const button=document.createElement('button');button.className='index-item';button.type='button';button.dataset.role=i;button.innerHTML=`<strong>${role.key==='project'?'Personal Project':role.company}</strong><span>${role.short}</span>`;button.addEventListener('click',()=>select(i));index.append(button);
+  }
+  nextButton.addEventListener('click', () => driveTo(stops[(stops.indexOf(target ?? active)+1)%stops.length]));
+  routeToggle.addEventListener('click', () => setRouteOpen(!itinerary.hasAttribute('data-open')));
+  document.addEventListener('pointerdown',event => {
+    if (!itinerary.contains(event.target)) setRouteOpen(false);
   });
-  const panels=[...world.children], buttons=[...index.children];
-  const picker=document.querySelector('#experience-picker');roles.forEach((role,i)=>{const option=document.createElement('option');option.value=i;option.textContent=role.key==='project'?'Personal Project':role.company;picker.append(option)});picker.addEventListener('change',()=>select(Number(picker.value)));
-  function flip(panel,flipped,moveFocus=false){
-    if(!flipped)restoreBack(panel);
-    panel.dataset.flipped=String(flipped);
-    const isActive=panel.dataset.active==='true';
-    panel.querySelector('.panel-front').setAttribute('aria-hidden',String(flipped||!isActive));
-    panel.querySelector('.panel-back').setAttribute('aria-hidden',String(!flipped||!isActive));
-    panel.querySelector('.panel-flip').tabIndex=isActive&&!flipped?0:-1;
-    panel.querySelector('.flip-back').tabIndex=isActive&&flipped?0:-1;
-    panel.querySelectorAll('.panel-front [data-preview],.panel-front [data-card-project]').forEach(button=>button.tabIndex=isActive&&!flipped?0:-1);
-    panel.querySelectorAll('.panel-back a').forEach(link=>link.tabIndex=isActive&&flipped?0:-1);
-    panel.querySelector('.back-overview').tabIndex=isActive&&flipped?0:-1;
-    if(moveFocus)panel.querySelector(flipped?'.flip-back':'.panel-flip').focus({preventScroll:true});
-  }
-  function cardBackMarkup(key){
-    const copy={
-      next:['AI observability and data pipelines.','A focus on collecting and interpreting signals that help teams understand AI system behavior.'],
-      platforms:['Built backend services for subscriptions and coupons, coordinating reservations, purchases, and fulfillment.','Focused on consistent state, safe retries, account provisioning, and entitlements across services.'],
-      scale:['Built backend systems for interactive video advertising, from ad creation to serving.','Built Kotlin and Kinesis pipelines for product recommendations, and worked on caching and data-processing reliability.'],
-      education:['B.S. in Computer Science, graduating in December 2023 with a 3.93 GPA.','Also worked as an Instructional Assistant, helping students with data structures and algorithms in C++.'],
-      project:['A personal finance app for tracking net worth, cash flow, investments, and retirement goals.','Combines connected and manual accounts in a responsive web app, with an overview first and details on demand.'],
-      about:['I’m a Software Engineer at Google in AI Observability. Previously, I worked on backend systems at Coursera and Amazon.','B.S. in Computer Science from UC San Diego. I also build Clarity Networth.'],
-      contact:['You can reach me by email, or find me on GitHub and LinkedIn.']
-    };
-    if(key==='internships')return '<div class="internship-summary"><p><strong>Amazon</strong><time>Jun 2023 – Sep 2023</time><span>Backend services for Alexa notifications.</span></p><p><strong>General Atomics</strong><time>Jun 2022 – Aug 2022</time><span>Flight-control software in C and C++.</span></p><p><strong>Cardea Bio</strong><time>Jun 2021 – Sep 2021</time><span>Backend software for robotic lab instruments.</span></p></div>';
-    const image=key==='about'?'<img class="story-portrait" src="images/about-image.jpg" alt="Tyler Le">':'';
-    const links=key==='contact'?'<div class="story-contact"><a href="mailto:le.tyler.h@gmail.com">Email ↗</a><a href="https://github.com/tyler-le" target="_blank" rel="noopener">GitHub ↗</a><a href="https://linkedin.com/in/le-tyler" target="_blank" rel="noopener">LinkedIn ↗</a></div>':'';
-    return image+'<div class="card-summary">'+(copy[key]||[]).map(text=>`<p>${text}</p>`).join('')+'</div>'+links;
-  }
-  function setBackLink(panel,key){const link=panel.querySelector('.back-resume');if(key==='project'){link.href='https://github.com/tyler-le/clarity-networth';link.target='_blank';link.innerHTML='View on GitHub <span aria-hidden="true">↗</span>';}else{link.href='files/Tyler_Le_Resume.pdf';link.target='_blank';link.innerHTML='Resume <span aria-hidden="true">↗</span>';}}
-  function restoreBack(panel){
-    const role=roles[Number(panel.dataset.index)];
-    panel.dataset.storyKey=role.key;delete panel.dataset.customStory;setBackLink(panel,role.key);
-    panel.querySelector('.back-heading h2').textContent=role.company;
-    panel.querySelector('.back-role').textContent=role.role;
-    panel.querySelector('.back-overview').innerHTML=cardBackMarkup(role.key);
-    panel.querySelector('.back-overview').scrollTop=0;
-  }
-  function showStory(key){
-    if(active!==0)select(0);
-    const panel=panels[active], story={about:{subtitle:'Tyler Le · Software Engineer'},contact:{subtitle:'Email, GitHub, and LinkedIn'}}[key];
-    if(!story)return;
-    panel.dataset.storyKey=key;panel.dataset.customStory=key;setBackLink(panel,key);
-    panel.querySelector('.back-heading h2').textContent=key==='about'?'About me':'Contact';
-    panel.querySelector('.back-role').textContent=story.subtitle;
-    const overview=panel.querySelector('.back-overview');overview.innerHTML=cardBackMarkup(key);overview.scrollTop=0;
-    flip(panel,true,true);
-  }
-  function select(next){
-    active=Math.max(0,Math.min(roles.length-1,next));const role=roles[active];
-    viewport.closest('.exhibition').dataset.intro=String(active===0);
-    document.querySelector('.portfolio-intro').inert=active!==0;
-    document.documentElement.style.setProperty('--accent',role.accent);document.documentElement.style.setProperty('--bg',role.ambient);
-    const width=viewport.clientWidth;viewport.style.setProperty('--card-width',`${width<520?width*.83:Math.min(width*.64,1160)}px`);const spacing=width<520?width*.59:width<800?width*.65:Math.min(width*.49,900);
-    panels.forEach((panel,i)=>{const offset=i-active;const distance=Math.abs(offset);panel.style.transform=`translate3d(${offset*spacing}px,${distance*18}px,${distance===0?65:-distance*(width<520?320:520)}px) rotateY(${offset===0?-6:offset>0?-38:38}deg)`;panel.style.opacity='1';panel.style.visibility=distance>2?'hidden':'visible';panel.style.pointerEvents=distance>2?'none':'auto';panel.dataset.active=String(i===active);panel.dataset.side=i>active?'next':'previous';panel.setAttribute('aria-hidden',String(i!==active));flip(panel,false,false);});
-    buttons.forEach((button,i)=>button.setAttribute('aria-current',String(i===active)));
-    document.querySelector('#previous-role').disabled=active===0;document.querySelector('#next-role').disabled=active===roles.length-1;
-    picker.value=String(active);document.querySelector('#position').textContent=`${active+1} / ${roles.length}`;document.querySelector('#stage-context').textContent=`${role.company} · ${role.role}`;
-    const target=buttons[active];if(target.offsetLeft<index.scrollLeft||target.offsetLeft+target.offsetWidth>index.scrollLeft+index.clientWidth)index.scrollTo({left:Math.max(0,target.offsetLeft-index.clientWidth/2+target.offsetWidth/2),behavior:reduced.matches?'auto':'smooth'});
-  }
-  document.querySelector('#previous-role').addEventListener('click',()=>select(active-1));document.querySelector('#next-role').addEventListener('click',()=>select(active+1));
-  document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='Escape'&&panels[active].dataset.flipped==='true'){flip(panels[active],false,true);return;}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1));}if(e.key==='Home'&&document.activeElement===viewport){e.preventDefault();select(0);}if(e.key==='End'&&document.activeElement===viewport){e.preventDefault();select(roles.length-1);}});
-  document.querySelectorAll('[data-gallery-story]').forEach(button=>button.addEventListener('click',()=>select(roles.findIndex(role=>role.key===button.dataset.galleryStory))));
-  document.querySelectorAll('[data-story]').forEach(button=>button.addEventListener('click',()=>showStory(button.dataset.story)));
-  viewport.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('.gallery-dock,a,button,.panel-back'))return;down={x:e.clientX,y:e.clientY};viewport.dataset.dragged='false';});
-  viewport.addEventListener('pointermove',e=>{
-    const bounds=viewport.getBoundingClientRect();pendingX=(e.clientX-bounds.left)/bounds.width-.5;pendingY=(e.clientY-bounds.top)/bounds.height-.5;
-    if(down&&Math.abs(e.clientX-down.x)>12)viewport.dataset.dragged='true';
-    if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;if(!reduced.matches)camera.style.transform=`translate3d(${pendingX*22}px,${pendingY*-10}px,10px) rotateY(${pendingX*8}deg) rotateX(${-pendingY*5}deg)`;});
+  readButton.addEventListener('click', openNote);
+  closeButton.addEventListener('click', () => {
+    hideNote();
+    if (nearby) readButton.focus({preventScroll:true});
   });
-  window.addEventListener('pointerup',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)select(active+(dx<0?1:-1));setTimeout(()=>viewport.dataset.dragged='false',0);});
-  viewport.addEventListener('pointercancel',()=>{down=null;viewport.dataset.dragged='false';});viewport.addEventListener('pointerleave',()=>{camera.style.transform='';});
-  let resizeFrame;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>select(active));});
-  // CSS3D painted faces do not have consistent hit regions in every browser.
-  // Resolve clicks on exposed neighbors from their projected screen bounds.
-  viewport.addEventListener('click',event=>{
-    if(event.target.closest('.experience-panel,.gallery-dock')||viewport.dataset.dragged==='true')return;
-    const candidates=panels.map((panel,i)=>({panel,i,distance:Math.abs(i-active)})).filter(item=>item.i!==active&&item.distance<=2).sort((a,b)=>a.distance-b.distance);
-    for(const item of candidates){const box=item.panel.getBoundingClientRect();if(event.clientX>=box.left&&event.clientX<=box.right&&event.clientY>=box.top&&event.clientY<=box.bottom){select(item.i);break;}}
+  viewSwitch.addEventListener('click', () => {
+    follow = !follow;
+    hideNote();
+    updateView();
   });
-  const lightRoot=document.documentElement;
-  let lightFrame;
-  window.addEventListener('pointermove',event=>{cancelAnimationFrame(lightFrame);const x=event.clientX,y=event.clientY;lightFrame=requestAnimationFrame(()=>{lightRoot.style.setProperty('--light-x',`${x}px`);lightRoot.style.setProperty('--light-y',`${y}px`);lightRoot.style.setProperty('--light-presence','1')})},{passive:true});
-  document.addEventListener('mouseleave',()=>lightRoot.style.setProperty('--light-presence','0'));
-  window.addEventListener('blur',()=>lightRoot.style.setProperty('--light-presence','0'));
-  select(0);
-})();
+  for (const button of buttons) {
+    button.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      button.setPointerCapture(event.pointerId);
+      press(event.pointerId, button.dataset.control);
+    });
+    button.addEventListener('lostpointercapture', (event) => release(event.pointerId));
+    button.addEventListener('pointerup', (event) => release(event.pointerId));
+    button.addEventListener('pointercancel', (event) => release(event.pointerId));
+    button.addEventListener('click', (event) => {
+      // Enter, assistive technology, and a programmatic click have no hold time.
+      if (event.detail === 0 && button.dataset.control === 'hop') {
+        press('hop-button','hop'); release('hop-button');
+      }
+      if(event.detail===0 && button.dataset.control!=='hop'){
+        press('control-button',button.dataset.control);release('control-button');
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.metaKey || event.altKey || (event.ctrlKey && event.code!=='ControlLeft') || event.target.closest('select,input,textarea,.game-panel') || document.querySelector('.game-panel:popover-open')) return;
+    if (!drive.contains(event.target) && !(event.target === document.body && map.getBoundingClientRect().bottom > 140 && map.getBoundingClientRect().top < innerHeight)) return;
+    if (event.key === 'Escape') {
+      if (itinerary.hasAttribute('data-open')) { routeToggle.focus({preventScroll:true}); setRouteOpen(false); }
+      else hideNote();
+      return;
+    }
+    if ((event.key.toLowerCase() === 'e' || event.key === 'Enter' && event.target === map) && nearby && bubble.hidden) { event.preventDefault(); openNote(); return; }
+    if (event.key === ' ' && event.target.closest('button,a')) return;
+    const key = event.code==='ControlLeft'?'ControlLeft':event.key.length===1?event.key.toLowerCase():event.key;
+    if (!keyControls[key] || event.repeat && !pressed.has(key)) return;
+    event.preventDefault();
+    press(key, keyControls[key]);
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!itinerary.contains(event.target)) setRouteOpen(false);
+  });
+  document.addEventListener('keyup', (event) => release(event.code==='ControlLeft'?'ControlLeft':event.key.length===1?event.key.toLowerCase():event.key));
+  drive.addEventListener('focusout', (event) => { if (!drive.contains(event.relatedTarget)) resetInput(); });
+  window.addEventListener('blur', resetInput);
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){resetInput();cancelAnimationFrame(frame);frame=0;}
+    else requestFrame();
+  });
+  motion.addEventListener('change', () => {
+    resetInput();
+    if (motion.matches) { jump = lift = 0; if (target) park(target); else paint(); }
+    else requestFrame();
+  });
+  window.addEventListener('hashchange', () => { const stop = fromHash(); if (stop) driveTo(stop); });
+
+
+  map.append(bubble);
+  for (const item of [vehicle, routeToggle, progress, controls, closeButton, nextButton]) item.hidden = false;
+  map.dataset.ready = drive.dataset.ready = 'true';
+  document.getElementById('drive-help').textContent = 'Up or W drives forward. Down or S reverses. Left and right or A and D steer. B or left Ctrl brakes. Space hops. Drag with a mouse to orbit. On touchscreens, hold a spot to drive toward it. Use two fingers to orbit or pinch to zoom. At a stop, press E or tap Inspect.';
+  bubble.hidden = true;
+  updateView();
+  park(active, false);
+  if (fromHash()) map.scrollIntoView({block: 'nearest'});
+  new ResizeObserver(resize).observe(map);
+  new ResizeObserver(placeNote).observe(bubble);
+  for (const panel of document.querySelectorAll('.game-panel')) {
+    panel.addEventListener('beforetoggle', event => {
+      if (event.newState==='open') { resetInput(); displayTarget(null); setRouteOpen(false); }
+      else requestFrame();
+    });
+    if (location.hash==='#'+panel.id) panel.showPopover();
+  }
+  const revealStreet = async () => {
+    const {createStreetView} = await import('./street-view.js?v=coast-3');
+    street = await createStreetView(streetCanvas,road,district);
+    street.setGuide(active.id);
+    follow = !motion.matches;
+    viewSwitch.hidden = false;
+    updateView();
+  };
+  revealStreet().catch(() => {
+    street = null; follow = false; viewSwitch.hidden = true; updateView();
+  });
+  function cancelGestures(){
+    fingers.clear();mouseOrbit=twoFinger=touchTarget=null;touchCanHop=false;
+  }
+  function fingerPair(){
+    const [a,b]=fingers.values();
+    return {x:(a.x+b.x)/2,span:Math.max(8,Math.hypot(a.x-b.x,a.y-b.y))};
+  }
+  function pointerPosition(event){
+    const bounds=streetCanvas.getBoundingClientRect();
+    return {x:event.clientX-bounds.left,y:event.clientY-bounds.top};
+  }
+  streetCanvas.addEventListener('pointerdown',event=>{
+    if(!follow||!street||event.button!==0)return;
+    const p=pointerPosition(event);
+    streetCanvas.setPointerCapture(event.pointerId);
+    if(event.pointerType!=='touch')mouseOrbit={id:event.pointerId,x:p.x,angle:lookAngle};
+    else{
+      fingers.set(event.pointerId,p);
+      if(fingers.size===1){
+        touchTarget=p;
+        const hit=street.groundUnderPointer(p.x,p.y,car);
+        touchCanHop=street.overVan(p.x,p.y) || Boolean(hit && Math.hypot(hit.x-car.x,hit.z-car.z)<2);
+        if(target){displayTarget(null);waypoints=[];}
+      }else{
+        touchTarget=null;touchCanHop=false;
+        if(fingers.size===2)twoFinger={...fingerPair(),angle:lookAngle,zoom};
+      }
+    }
+    requestFrame();
+  });
+  streetCanvas.addEventListener('pointermove',event=>{
+    if(event.pointerId!==mouseOrbit?.id && !fingers.has(event.pointerId))return;
+    const p=pointerPosition(event);
+    if(mouseOrbit?.id===event.pointerId)lookAngle=mouseOrbit.angle+(p.x-mouseOrbit.x)/sceneWidth*3.2;
+    else{
+      fingers.set(event.pointerId,p);
+      if(fingers.size===2 && twoFinger){
+        const pair=fingerPair();
+        lookAngle=twoFinger.angle+(pair.x-twoFinger.x)/sceneWidth*3.2;
+        zoom=clamp(twoFinger.zoom*twoFinger.span/pair.span,.76,1.45);
+      }else if(touchTarget){
+        touchTarget=p;
+        if(touchCanHop){
+          const hit=street.groundUnderPointer(p.x,p.y,car);
+          touchCanHop=street.overVan(p.x,p.y) || Boolean(hit && Math.hypot(hit.x-car.x,hit.z-car.z)<2);
+        }
+      }
+    }
+    requestFrame();
+  });
+  function endGesture(event){
+    if(mouseOrbit?.id===event.pointerId)mouseOrbit=null;
+    if(!fingers.delete(event.pointerId))return;
+    if(touchTarget && touchCanHop && event.type==='pointerup' && !motion.matches && !lift && !jump)lift=4.7;
+    touchTarget=twoFinger=null;touchCanHop=false;
+    requestFrame();
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])streetCanvas.addEventListener(type,endGesture);
+  streetCanvas.addEventListener('click',()=>map.focus({preventScroll:true}));
+  streetCanvas.addEventListener('webglcontextlost',(event)=>{
+    event.preventDefault(); street = null; follow = false; viewSwitch.hidden = true; updateView();
+  });
+}
+
+// Keep the linked, chronological text itinerary if the image or canvas is unavailable.
+if (ctx) art.decode().then(startMap, () => { art.hidden = true; });

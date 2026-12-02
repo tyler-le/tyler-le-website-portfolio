@@ -1,1 +1,24 @@
-{"buildPath":"code"}
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T00:27:14.003Z",
+        "reason": "Codex: section rules have 0.8rem vertical padding and the Clarity panel has at least 1.25rem on every side, confirmed in Chromium and WebKit previews."
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-02T00:27:14.248Z",
+        "reason": "Codex: the portfolio already self-hosts Space Grotesk, and DESIGN.md records it as the display face for the career index."
+      }
+    ]
+  }
+}

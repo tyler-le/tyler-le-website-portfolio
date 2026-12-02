@@ -1,105 +1,145 @@
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'@playwright/test');
-const path=require('path');
-const out=path.join(__dirname,'../.impeccable/review');
-(async()=>{
-  const browser=await chromium.launch();
-  const results=[];
-  for(const width of [1440,2540,390,320]){
-    const page=await browser.newPage({viewport:{width,height:1000}});
-    page.setDefaultTimeout(12000);
-    const errors=[];
-    page.on('pageerror',error=>errors.push(error.message));
-    await page.goto(process.env.PORTFOLIO_URL||'http://127.0.0.1:4317/',{waitUntil:'domcontentloaded'});
-    await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,5000))]));
-    await page.waitForFunction(()=>[...document.images].every(image=>image.complete));
-    const active=()=>page.locator('.experience-panel[data-active=true]');
-    const settle=()=>page.waitForTimeout(1000);
-    const select=async brand=>{
-      const index=await page.locator(`.experience-panel[data-brand=${brand}]`).getAttribute('data-index');
-      const button=page.locator(`.index-item[data-role="${index}"]`);
-      if(await button.isVisible())await button.click();else await page.locator('#experience-picker').selectOption(index);
-      await page.waitForFunction(brand=>document.querySelector('.experience-panel[data-active=true]').dataset.brand===brand,brand);
-      await settle();
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium, webkit } = require(process.env.PLAYWRIGHT_MODULE || '@playwright/test');
+const url = process.env.PORTFOLIO_URL || 'http://127.0.0.1:4317/';
+const screenshots = process.env.PORTFOLIO_SCREENSHOTS;
+const ids = ['google','coursera','amazon','education','general-atomics','cardea','clarity'];
+const names = ['Google','Coursera','Amazon','UC San Diego','General Atomics','Cardea Bio','Clarity Networth'];
+
+async function verify(browser, width, height, mobile) {
+  const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  try {
+    await page.goto(url);
+    const map=page.getByRole('group',{name:'Experience map'});
+    const button=(name)=>page.getByRole('button',{name,exact:true});
+    const route=page.getByRole('navigation',{name:'Route stops'});
+    const note=map.locator('.stop-note:visible');
+    const marker=map.locator('.read-stop');
+    const choose=async (id)=>{
+      await button('Route').click();
+      await route.locator('a[href="#'+id+'"]').click();
     };
-    const shot=async name=>{if(width!==320)await page.screenshot({path:path.join(out,`${name}-${width}.png`)});};
-    if(await page.locator('.experience-panel').count()!==6)throw Error('Expected six experience/project cards');
-    if(await active().getAttribute('data-brand')!=='google')throw Error('Google must open first');
-    if(await page.locator('#reading,#clarity-showcase').count())throw Error('Sidebar or belowfold content remains');
-    await settle();
-    if(await page.locator('.profile-links a').count()!==3)throw Error('Missing profile links');
-    if(/Clarity|personal project/i.test(await page.locator('.portfolio-intro').innerText()))throw Error('Project leaked into profile');
-    await shot('gallery-current');
-    await select('google');await shot('gallery-google');
-    const dates=await page.locator('.panel-meta span:last-child').allTextContents();
-    for(const date of dates.filter(Boolean))if(!/^[A-Z][a-z]{2} \d{4} – (Present|[A-Z][a-z]{2} \d{4})$/.test(date))throw Error('Nonstandard date '+date);
-    await active().locator('.panel-description').click();
-    await page.waitForFunction(()=>document.querySelector('.experience-panel[data-active=true]').dataset.flipped==='true');
-    await settle();await shot('gallery-back');
-    const googleBack=await active().locator('.back-overview').innerText();
-    if(/Coursera|Amazon/.test(googleBack))throw Error('Google back mentions other employers');
-    await active().locator('.back-role').click();
-    await page.waitForFunction(()=>document.querySelector('.experience-panel[data-active=true]').dataset.flipped==='false');
-    await settle();
-    if(width>900){
-      const point=await page.evaluate(()=>{
-        const view=document.querySelector('#gallery-viewport').getBoundingClientRect();
-        const current=document.querySelector('.experience-panel[data-brand=google]').getBoundingClientRect();
-        const next=document.querySelector('.experience-panel[data-brand=coursera]').getBoundingClientRect();
-        const left=Math.max(current.right+5,next.left,view.left),right=Math.min(view.right-5,next.right);
-        return right>left?{x:(left+right)/2,y:next.top+next.height*.45}:null;
+    await page.waitForSelector('.map[data-view=street]');
+    await button('Experience at Google').waitFor();
+    const bounds=await map.boundingBox();
+    assert.deepEqual(bounds,{x:0,y:0,width,height});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollHeight),height);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    assert.equal(await note.count(),0);
+    assert.equal(await page.locator('header:visible,footer:visible,.game-panel:visible').count(),0);
+    assert.ok(await marker.locator(mobile?'.touch-word':'kbd').isVisible());
+    if(screenshots)await page.screenshot({path:path.join(screenshots,browser.browserType().name()+'-'+width+'.png')});
+
+    if(width===1440){
+      // The atlas and the 3D camera use the same independent world position.
+      // Drive a turn into the park and measure actual clearance from the road.
+      await button('Full map').click();
+      await map.focus();
+      await page.evaluate(async()=>{
+        const {createRoad}=await import('./map-art.js?v=coast-2');
+        const {createDistrict,toGround}=await import('./district.js?v=coast-2');
+        const district=createDistrict(createRoad());
+        window.roadClearance=()=>{
+          const vehicle=document.querySelector('.map-vehicle');
+          const car=toGround({x:parseFloat(vehicle.style.left)*15.36,y:parseFloat(vehicle.style.top)*10.24});
+          const p=district.roadPose(district.closestRoad(car).at,0);
+          return Math.hypot(car.x-p.x,car.z-p.z);
+        };
       });
-      if(!point)throw Error('Coursera preview has no exposed click area');
-      const logo=page.locator('.experience-panel[data-brand=coursera] .preview-brand img');
-      if(!await logo.isVisible())throw Error('Neighbor logo is hidden');
-      const visibleLogo=await logo.boundingBox();
-      if(visibleLogo.x<point.x-150||visibleLogo.x+visibleLogo.width>width)throw Error('Preview logo is outside exposed region '+JSON.stringify(visibleLogo));
-      await page.mouse.click(point.x,point.y);
-      await page.waitForFunction(()=>document.querySelector('.experience-panel[data-active=true]').dataset.brand==='coursera');
-      await settle();
-    }else await select('coursera');
-    await shot('gallery-coursera');
-    for(const brand of ['google','coursera','amazon','internships','ucsd','clarity']){
-      await select(brand);await active().locator('.panel-flip').click();await settle();
-      const fit=await active().locator('.back-overview').evaluate(element=>({scroll:element.scrollHeight,height:element.clientHeight}));
-      if(fit.scroll>fit.height+2)throw Error('Back requires scrolling '+JSON.stringify({width,brand,...fit}));
-      if(brand==='internships'){
-        if(!(await active().locator('.back-overview').innerText()).includes('Cardea Bio'))throw Error('Missing internship');
-        await shot('gallery-internships');
-      }
-      if(brand==='ucsd'){
-        if(!(await active().locator('.back-role').innerText()).includes('Education'))throw Error('Education card missing');
-        await shot('gallery-education');
-      }
-      await page.keyboard.press('Escape');await settle();
+      await page.keyboard.down('w');
+      await page.keyboard.down('d');
+      await page.waitForTimeout(850);
+      await page.keyboard.up('d');
+      try {await page.waitForFunction(()=>window.roadClearance()>5.1,null,{timeout:9000});}
+      finally {await page.keyboard.up('w');}
+      assert.equal(await note.count(),0);
+      await choose('amazon');
+      await page.getByText('Arrived at Amazon.',{exact:true}).waitFor({timeout:40000});
+      await button('Experience at Amazon').waitFor();
+      assert.equal(await note.count(),0);
+      await map.focus();await page.keyboard.press('e');
+      assert.equal(await note.locator('h3').textContent(),'Amazon');
+      await page.keyboard.press('Escape');
+      assert.equal(await note.count(),0);
     }
-    await select('clarity');
-    await active().locator('[data-preview=cashflow]').click();
-    if(!(await active().locator('.project-preview img').getAttribute('src')).includes('cash-flow'))throw Error('Clarity feature switch failed');
-    if(await active().getAttribute('data-flipped')!=='false')throw Error('Preview button flipped card');
-    await active().locator('[data-preview=networth]').click();await shot('gallery-project');
-    await page.locator('[data-story=about]').click();await settle();
-    if(await active().getAttribute('data-brand')!=='google')throw Error('About opens on wrong card');
-    await shot('gallery-about');
-    const aboutFit=await active().locator('.back-overview').evaluate(e=>e.scrollHeight<=e.clientHeight+2);
-    if(!aboutFit)throw Error('About requires scrolling');
-    await page.locator('[data-story=contact]').click();await settle();
-    await active().locator('a[href="mailto:le.tyler.h@gmail.com"]').waitFor();
-    await page.keyboard.press('Escape');await select('google');
-    await page.locator('#gallery-viewport').focus();await page.keyboard.press('ArrowRight');
-    if(await active().getAttribute('data-brand')!=='coursera')throw Error('Keyboard browsing failed');
-    await select('google');
-    if(width>900){
-      const box=await page.locator('#gallery-viewport').boundingBox();
-      await page.mouse.move(box.x+box.width*.8,box.y+box.height*.3);await page.waitForTimeout(100);
-      if(!(await page.locator('#gallery-camera').getAttribute('style'))?.includes('rotate'))throw Error('Camera not reactive');
-      await page.mouse.move(box.x+box.width*.5,box.y+box.height*.4);await page.mouse.down();
-      await page.mouse.move(box.x+box.width*.5-100,box.y+box.height*.4,{steps:10});await page.mouse.up();
-      await page.waitForFunction(()=>document.querySelector('.experience-panel[data-active=true]').dataset.brand==='coursera');
+
+    await page.emulateMedia({reducedMotion:'reduce'});
+    for(const [index,id] of ids.entries()){
+      await choose(id);
+      assert.equal(await note.count(),0);
+      const info=button('Experience at '+names[index]);
+      await info.click();
+      assert.equal(await note.locator('h3').textContent(),names[index]);
+      const rect=await note.boundingBox();
+      assert.ok(rect.x>=0 && rect.x+rect.width<=width && rect.y>=0 && rect.y+rect.height<=height);
+      await button('Close stop details').click();
     }
-    const layout=await page.evaluate(()=>({footerHeight:document.querySelector('footer').getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth,broken:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src)}));
-    if(layout.footerHeight>80||layout.overflow||layout.broken.length||errors.length)throw Error(JSON.stringify({width,...layout,errors}));
-    results.push({width,bodyFlip:true,neighborClick:width>900,allBacksFit:true,projectPreview:true,errors});
-    console.log('Gallery passed',width);await page.close();
+    await button('Full map').click();
+    const atlas=map.getByRole('navigation',{name:'Destinations'});
+    assert.deepEqual(await atlas.locator('a').evaluateAll(links=>links.map(link=>link.getAttribute('aria-label'))),names);
+    await atlas.getByRole('link',{name:'Google',exact:true}).click();
+    await button('Route').click();
+    await button('Next stop →').or(button('Next stop')).first().click();
+    assert.equal(await marker.getAttribute('aria-label'),'Experience at Coursera');
+
+    if(mobile){
+      // Touch driving moves the vehicle independently of route selection.
+      const pedal=button('Drive forward'), vehicle=map.locator('.map-vehicle');
+      const start=await vehicle.evaluate(el=>el.style.left+','+el.style.top);
+      await pedal.tap();
+      await page.waitForFunction(s=>{const v=document.querySelector('.map-vehicle');return v.style.left+','+v.style.top!==s;},start);
+    }
+    await button('Street view').click();
+    await button('Route').click();
+    const portfolio=page.getByRole('navigation',{name:'Portfolio'});
+    await portfolio.getByRole('button',{name:'Project'}).click();
+    const panel=page.locator('#project:popover-open');
+    assert.equal(await panel.locator('h3').textContent(),'Clarity Networth');
+    for(const [label,file] of [['Cash flow','cash-flow'],['Investments','investments'],['Net worth','networth']]){
+      await panel.getByRole('button',{name:label}).click();
+      assert.equal(await panel.locator('.preview-image').getAttribute('href'),'images/clarity-'+file+'-demo.png');
+      await panel.locator('.preview-image img').evaluate(img=>img.decode());
+    }
+    await button('Close project').click();
+    await button('Route').click();
+    assert.equal(await portfolio.locator('a').getAttribute('href'),'files/Tyler_Le_Resume.pdf');
+    await portfolio.getByRole('button',{name:'Contact'}).click();
+    assert.equal(await page.locator('#contact:popover-open .email-link').getAttribute('href'),'mailto:le.tyler.h@gmail.com');
+    await button('Close contact').click();
+    assert.deepEqual(errors,[]);
+    console.log(browser.browserType().name()+' passed at '+width+'×'+height);
+  }finally{await page.close();}
+}
+
+async function verifyFallback(browser){
+  const plain=await browser.newPage({javaScriptEnabled:false});
+  try{
+    await plain.goto(url+'#general-atomics');
+    assert.equal(await plain.locator('.stop-note:visible h3').textContent(),'General Atomics');
+    await plain.getByRole('link',{name:'Back to map'}).click();
+    await plain.locator('.route-list a[href="#cardea"]').click();
+    assert.equal(await plain.locator('.stop-note:visible h3').textContent(),'Cardea Bio');
+  }finally{await plain.close();}
+  const noGL=await browser.newPage();
+  try{
+    await noGL.addInitScript(()=>{
+      const original=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:original.call(this,type,...args);};
+    });
+    await noGL.goto(url+'#education');
+    await noGL.getByRole('button',{name:'Experience at UC San Diego'}).click();
+    assert.equal(await noGL.locator('.map[data-view=overview] .stop-note:visible h3').textContent(),'UC San Diego');
+  }finally{await noGL.close();}
+}
+
+(async()=>{
+  for(const [engine,sizes] of [[chromium,[[1440,1000,false],[2540,1000,false],[320,844,true]]],[webkit,[[390,844,true],[430,844,true]]]]){
+    const browser=await engine.launch();
+    try{
+      for(const [w,h,m] of sizes)await verify(browser,w,h,m);
+      if(engine===chromium)await verifyFallback(browser);
+    }finally{await browser.close();}
   }
-  await browser.close();console.log(JSON.stringify(results,null,2));
-})().catch(error=>{console.error(error);process.exit(1)});
+})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,30 +1,157 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#151820"><title>Tyler Le — Software Engineer</title>
-<meta name="description" content="Tyler Le, Software Engineer in AI Observability at Google. Explore experience at Coursera and Amazon, education at UC San Diego, and Clarity Networth.">
-<link rel="canonical" href="https://www.tylerle.dev/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=gallery-1"><script src="script.js?v=gallery-1" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#382b41">
+  <title>Tyler Le — Software Engineer</title>
+  <meta name="description" content="Tyler Le, Software Engineer in AI Observability at Google. Explore experience at Coursera and Amazon, education at UC San Diego, and Clarity Networth.">
+  <link rel="canonical" href="https://www.tylerle.dev/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=coast-3">
+  <link rel="modulepreload" href="street-view.js?v=coast-3">
+  <script type="module" src="script.js?v=coast-3"></script>
 </head>
 <body>
-<div class="ambient-light" aria-hidden="true"></div>
-<a class="skip-link" href="#gallery-viewport">Skip to experience gallery</a>
-<header class="site-header"><a class="identity" href="/">Tyler Le<span>Software Engineer</span></a><nav aria-label="Main navigation"><button type="button" data-story="about">About me</button><button type="button" data-gallery-story="project">Project</button><button type="button" data-story="contact">Contact</button><a href="files/Tyler_Le_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a></nav></header>
-<main>
-<section class="exhibition" aria-label="Interactive experience gallery"><h1 class="sr-only">Tyler Le — Software Engineer</h1>
-<aside class="portfolio-intro" aria-label="About Tyler"><h2>Tyler<br>Le<span>.</span></h2><p class="intro-role">Software Engineer at Google.<br>AI Observability.</p><div class="intro-context"><img src="images/about-image.jpg" alt="Tyler Le"><div><p>Previously Coursera and Amazon.</p><nav class="profile-links" aria-label="Profile links"><a href="files/Tyler_Le_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a><a href="mailto:le.tyler.h@gmail.com">Contact ↗</a><a href="https://linkedin.com/in/le-tyler" target="_blank" rel="noopener">LinkedIn ↗</a></nav></div></div></aside>
-<div class="viewport" id="gallery-viewport" tabindex="0" aria-label="Experience gallery. Use left and right arrow keys or drag to browse.">
+  <a class="skip-link" href="#experience">Skip to the map</a>
 
-<div class="camera" id="gallery-camera"><div class="ground-shadow" aria-hidden="true"></div><div class="gallery-world" id="gallery-world"></div></div>
-<div class="gallery-dock" aria-label="Gallery controls"><button id="previous-role" type="button" aria-label="Previous experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></button><nav class="experience-index" id="experience-index" aria-label="Choose an experience"></nav><select id="experience-picker" aria-label="Choose an experience"></select><button id="next-role" type="button" aria-label="Next experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M16 12H4"/></svg></button><span id="position" class="sr-only"></span><span id="stage-context" class="sr-only" aria-live="polite"></span></div>
-</div>
+  <main>
+    <section class="explorer" id="experience" tabindex="-1" aria-labelledby="map-title">
+      <div class="map-heading">
+        <h1 id="map-title">Tyler Le’s experience map</h1>
+        <p id="drive-help">Choose a stop to explore my work.</p>
+      </div>
+      <div class="drive">
+        <aside class="itinerary" aria-label="Route planner">
+          <div class="route-heading"><h3>Your route</h3><button class="route-toggle" aria-label="Route" type="button" aria-expanded="false" aria-controls="route-list" hidden>Route</button><span class="route-progress" aria-hidden="true" hidden></span></div>
+          <nav id="route-list" class="route-list" aria-label="Route stops">
+            <a href="#google"><strong>Google</strong><small>AI Observability</small></a>
+            <a href="#coursera"><strong>Coursera</strong><small>Subscriptions &amp; coupons</small></a>
+            <a href="#amazon"><strong>Amazon</strong><small>Video advertising</small></a>
+            <a href="#education"><strong>UC San Diego</strong><small>Computer science</small></a>
+            <a href="#general-atomics"><strong>General Atomics</strong><small>Flight controls</small></a>
+            <a href="#cardea"><strong>Cardea Bio</strong><small>Lab robotics</small></a>
+            <a href="#clarity"><strong>Clarity Networth</strong><small>Personal project</small></a>
+          </nav>
+          <button class="next-stop" type="button" hidden>Next stop <span aria-hidden="true">→</span></button>
+          <div class="menu-profile">
+            <img src="images/about-image.jpg" width="38" height="38" alt="">
+            <div><strong>Tyler Le</strong><small>Software Engineer at Google</small></div>
+          </div>
+          <nav class="menu-links" aria-label="Portfolio">
+            <button type="button" popovertarget="project">Project</button>
+            <button type="button" popovertarget="contact">Contact</button>
+            <a href="files/Tyler_Le_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+          </nav>
+        </aside>
+        <div class="map-area">
+          <div class="map" tabindex="0" role="group" aria-label="Experience map" aria-describedby="drive-help">
+            <canvas class="street-view" aria-hidden="true" hidden></canvas>
+            <div class="map-world">
+              <img class="map-art" src="images/city/campus-island.webp" width="1536" height="1024" alt="Low-poly campus island with a winding road, wooded lawns, a name sculpture, a footbridge, and seven open-air exhibits." fetchpriority="high" draggable="false">
+              <nav class="map-stops" aria-label="Destinations"></nav>
+              <canvas class="map-vehicle" width="128" height="128" aria-hidden="true" hidden></canvas>
+            </div>
+            <button class="read-stop" type="button" aria-expanded="false" aria-controls="stop-details" aria-keyshortcuts="E" hidden><span class="inspect-glyph" aria-hidden="true">i</span><span class="inspect-action" aria-hidden="true"><kbd>E</kbd><b class="touch-word">Tap to</b> inspect</span></button>
+            <button class="view-switch" type="button" aria-pressed="false" hidden>
+              <span class="view-icon" aria-hidden="true"></span><span class="view-label">Full map</span>
+            </button>
+          </div>
+          <div class="drive-controls" hidden>
+            <div class="steering" role="group" aria-label="Driving controls">
+              <div class="direction-pad">
+                <button type="button" data-control="forward" aria-label="Drive forward" title="Drive forward (↑ or W)">↑<small>Fwd</small></button>
+                <button type="button" data-control="left" aria-label="Steer left" title="Steer left (← or A)">←</button>
+                <button type="button" data-control="reverse" aria-label="Reverse" title="Reverse (↓ or S)">↓<small>Rev</small></button>
+                <button type="button" data-control="right" aria-label="Steer right" title="Steer right (→ or D)">→</button>
+              </div>
+              <button type="button" data-control="hop" aria-label="Hop" title="Hop (Space)">Hop</button>
+            </div>
 
-</section>
+          </div>
+        </div>
+        <p class="stop-status sr-only" aria-live="polite" aria-atomic="true"></p>
+      </div>
 
-</main>
-<footer><a href="https://github.com/tyler-le" target="_blank" rel="noopener">GitHub ↗</a><span>Tyler Le</span><a href="mailto:le.tyler.h@gmail.com">Get in touch ↗</a></footer>
+      <div class="map-notes" id="stop-details">
+        <a class="fallback-close" href="#experience">Back to map</a>
+        <button class="close-note" type="button" aria-label="Close stop details" hidden>×</button>
+        <article class="stop-note" id="google">
+          <p class="stop-date">Dec 2026–present</p><h3>Google</h3>
+          <p class="stop-role">Software Engineer · AI Observability</p>
+          <p>I build data pipelines that help teams understand how their AI systems behave.</p>
+        </article>
+        <article class="stop-note" id="coursera">
+          <p class="stop-date">Jan–Dec 2026</p><h3>Coursera</h3>
+          <p class="stop-role">Software Engineer</p>
+          <p>I built subscription and coupon services, including a reservation system that handled over 50,000 coupon reservations a day.</p>
+        </article>
+        <article class="stop-note" id="amazon">
+          <p class="stop-date">Jun 2024–Jan 2026</p><h3>Amazon</h3>
+          <p class="stop-role">Software Development Engineer</p>
+          <p>I built the flow for creating and serving interactive video ads, and a streaming pipeline for product recommendations.</p>
+          <p class="earlier-role" id="internships"><strong>Earlier internship · Jun–Sep 2023</strong> I built an API for real-time Alexa smart-home alerts.</p>
+        </article>
+        <article class="stop-note" id="education">
+          <p class="stop-date">Sep 2021–Dec 2023</p><h3>UC San Diego</h3>
+          <p class="stop-role">Computer Science · Instructional Assistant</p>
+          <p>I earned my B.S. in computer science. From Sep 2022 to Mar 2023, I helped students debug C++ and work through graph algorithms.</p>
+        </article>
+        <article class="stop-note" id="general-atomics">
+          <p class="stop-date">Jun–Aug 2022</p><h3>General Atomics</h3>
+          <p class="stop-role">Software Engineer Intern</p>
+          <p>I worked in C and C++ on flight-control software and fixed bugs across avionics, ground control, and real-time video.</p>
+        </article>
+        <article class="stop-note" id="cardea">
+          <p class="stop-date">Jun–Sep 2021</p><h3>Cardea Bio</h3>
+          <p class="stop-role">Software Engineer Intern</p>
+          <p>I connected more than 15 robotic lab instruments to a C# backend so experiments could be coordinated in real time.</p>
+        </article>
+        <article class="stop-note" id="clarity">
+          <p class="stop-date">Personal project</p><h3>Clarity Networth</h3>
+          <p>I built a personal finance app for tracking net worth, cash flow, investments, and retirement goals.</p>
+          <button class="project-link" type="button" popovertarget="project">See the project ↗</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="project game-panel" popover="auto" id="project" tabindex="-1" aria-labelledby="project-title">
+      <div class="section-rule">
+        <h2 id="project-title">Personal project</h2>
+        <button class="panel-close" type="button" popovertarget="project" popovertargetaction="hide" aria-label="Close project">×</button>
+      </div>
+      <div class="project-feature">
+        <div class="project-copy">
+          <h3>Clarity Networth</h3>
+          <p>A personal finance app for tracking net worth, cash flow, investments, and retirement goals. It brings connected and manual accounts into one responsive overview.</p>
+          <a href="https://github.com/tyler-le/clarity-networth" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <figure class="project-preview">
+          <div class="preview-controls" role="group" aria-label="Choose a Clarity preview" hidden>
+            <button type="button" aria-pressed="true" data-preview="clarity-networth-demo.png">Net worth</button>
+            <button type="button" aria-pressed="false" data-preview="clarity-cash-flow-demo.png">Cash flow</button>
+            <button type="button" aria-pressed="false" data-preview="clarity-investments-demo.png">Investments</button>
+          </div>
+          <a class="preview-image" href="images/clarity-networth-demo.png" target="_blank" rel="noopener" aria-label="Open full Clarity net worth screenshot">
+            <img src="images/clarity-networth-demo.png" alt="Clarity net worth screen using demo data" width="1170" height="3795" loading="lazy">
+          </a>
+          <figcaption>Demo data</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact game-panel" popover="auto" id="contact" tabindex="-1" aria-labelledby="contact-title">
+    <div class="section-rule">
+      <h2 id="contact-title">Contact</h2>
+      <button class="panel-close" type="button" popovertarget="contact" popovertargetaction="hide" aria-label="Close contact">×</button>
+    </div>
+    <div class="contact-links">
+      <a class="email-link" href="mailto:le.tyler.h@gmail.com">le.tyler.h@gmail.com</a>
+      <a href="https://github.com/tyler-le" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/le-tyler" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
 </body>
 </html>
