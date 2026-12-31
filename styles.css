@@ -10,6 +10,8 @@
   font-family: "DM Sans", sans-serif;
   color: var(--white);
   background: var(--night);
+  background-image: url("images/bay/stars.svg");
+  background-size: 31rem 27rem;
   scrollbar-color: #68658a var(--night);
   scroll-behavior: smooth;
 }
@@ -187,8 +189,9 @@ figure { text-align: center; }
 .capture img { width: 100%; height: auto; display: block; }
 figcaption { font-size: .875rem; color: var(--mist); margin-top: 1rem; }
 footer {
-  background: linear-gradient(var(--night), transparent 35%, transparent 65%, var(--night) 90%),
-              url("images/bay/night.webp") center / 100% 100% no-repeat;
+  background:
+    linear-gradient(to bottom, var(--night), #06061965 32%, #0606198c 66%, var(--night)),
+    url("images/bay/twilight.webp") center top / auto 160% no-repeat;
 }
 footer .text-link { margin-top: 1.2rem; font-size: clamp(1.15rem, 2.4vw, 2rem); }
 footer .content { padding-block: clamp(7rem, 12vw, 14rem) 2rem; }
@@ -220,7 +223,10 @@ footer nav { margin-top: clamp(6rem, 10vw, 14rem); padding-top: 1.5rem; border-t
   .scroll svg { width: 1.35rem; }
   .project { grid-template-columns: 1fr; }
   .project p { max-width: none; }
-  footer { background-size: 100% 100%, auto 15rem; background-position: center, right bottom 4rem; }
+  footer {
+    background-position: center, center bottom;
+    background-size: auto, auto 100%;
+  }
   footer .content { padding-top: 3.5rem; }
   summary { gap: .4rem .5rem; padding-block: 1.25rem; }
   summary .dates { font-size: .83rem; }

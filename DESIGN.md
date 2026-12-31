@@ -86,7 +86,7 @@ components:
 
 **Creative North Star: "The Golden Gate at twilight"**
 
-The bridge in Tyler’s photograph anchors the illustrated bay. Warm light catches the edges of the sculpted portrait and the windows across the water. The same skyline appears after dark behind the contact links.
+The bridge in Tyler’s photograph anchors the illustrated bay. Warm light catches the edges of the sculpted portrait and the windows across the water. The bay returns behind the contact links, carrying the opening scene through to the close.
 
 The landscape fades into deep indigo beneath the name and role. The reading area keeps that color, with short lines of text and fine rules between employers. Bright ivory lettering and a small orange period connect the headings to the portrait.
 
@@ -126,13 +126,13 @@ Center the reading area within 68rem and preserve fluid outer margins. Align exp
 
 - At aspect ratios of 9:10 or narrower, use the vertical bay illustration and size the portrait to the smaller of 84vw and 49svh.
 - At 55rem and below, move the job title under the employer and let descriptions use the full row.
-- At 44rem and below, put navigation on its own line, stack project copy over the preview and move the footer skyline below the email address. Body text becomes 1rem.
+- At 44rem and below, put navigation on its own line and stack project copy over the preview. Body text becomes 1rem.
 - At 23rem and below, give dates their own line and tighten control spacing.
 - In landscape at heights up to 36rem, reduce the portrait to 14rem and the scene minimum to 30rem.
 
 ## Elevation & Depth
 
-The face, bay and stars move at different speeds as the visitor scrolls. A soft text shadow separates the name from the shoulders. The career rows and links sit directly on the page without box shadows. With reduced motion, hold the scene still and disable transitions, star animation and smooth scrolling.
+Sparse pinprick stars continue the opening sky across the dark reading sections. A soft text shadow separates the name from the shoulders. The career rows and links sit directly on the page without box shadows. The bay illustration returns at the contact section, with its horizon set below the copy. With reduced motion, hold the opening scene still and disable star animation and smooth scrolling.
 
 ## Shapes
 
