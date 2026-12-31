@@ -1,411 +1,222 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T03:02:17Z",
-  "title": "Design System for Tyler Le",
+  "generatedAt": "2026-12-31T16:32:36Z",
+  "title": "Tyler Le",
   "extensions": {
     "colorMeta": {
-      "sky-violet": {
-        "displayName": "Violet sky",
-        "role": "secondary",
-        "tonalRamp": [
-          "oklch(15% 0.063 287.1)",
-          "oklch(26% 0.109 287.1)",
-          "oklch(38% 0.140 287.1)",
-          "oklch(49% 0.140 287.1)",
-          "oklch(61% 0.140 287.1)",
-          "oklch(72% 0.140 287.1)",
-          "oklch(84% 0.090 287.1)",
-          "oklch(95% 0.028 287.1)"
-        ]
-      },
-      "dusk-fill": {
-        "displayName": "Blue-hour fill",
-        "role": "secondary",
-        "tonalRamp": [
-          "oklch(15% 0.051 276.2)",
-          "oklch(26% 0.088 276.2)",
-          "oklch(38% 0.112 276.2)",
-          "oklch(49% 0.112 276.2)",
-          "oklch(61% 0.112 276.2)",
-          "oklch(72% 0.112 276.2)",
-          "oklch(84% 0.072 276.2)",
-          "oklch(95% 0.022 276.2)"
-        ]
-      },
-      "peach-key": {
-        "displayName": "Peach key light",
-        "role": "secondary",
-        "tonalRamp": [
-          "oklch(15% 0.032 62.6)",
-          "oklch(26% 0.055 62.6)",
-          "oklch(38% 0.070 62.6)",
-          "oklch(49% 0.070 62.6)",
-          "oklch(61% 0.070 62.6)",
-          "oklch(72% 0.070 62.6)",
-          "oklch(84% 0.045 62.6)",
-          "oklch(95% 0.014 62.6)"
-        ]
-      },
-      "enamel": {
-        "displayName": "Enamel roadside plaque",
-        "role": "secondary",
-        "tonalRamp": [
-          "oklch(15% 0.022 203.4)",
-          "oklch(26% 0.038 203.4)",
-          "oklch(38% 0.049 203.4)",
-          "oklch(49% 0.049 203.4)",
-          "oklch(61% 0.049 203.4)",
-          "oklch(72% 0.049 203.4)",
-          "oklch(84% 0.031 203.4)",
-          "oklch(95% 0.010 203.4)"
-        ]
-      },
-      "beacon-lens": {
-        "displayName": "Harbor beacon lens",
-        "role": "accent",
-        "tonalRamp": [
-          "oklch(15% 0.040 87.6)",
-          "oklch(26% 0.069 87.6)",
-          "oklch(38% 0.089 87.6)",
-          "oklch(49% 0.089 87.6)",
-          "oklch(61% 0.089 87.6)",
-          "oklch(72% 0.089 87.6)",
-          "oklch(84% 0.057 87.6)",
-          "oklch(95% 0.018 87.6)"
-        ]
-      },
-      "seafoam": {
-        "displayName": "Van body",
-        "role": "secondary",
-        "tonalRamp": [
-          "oklch(15% 0.050 177.7)",
-          "oklch(26% 0.087 177.7)",
-          "oklch(38% 0.111 177.7)",
-          "oklch(49% 0.111 177.7)",
-          "oklch(61% 0.111 177.7)",
-          "oklch(72% 0.111 177.7)",
-          "oklch(84% 0.071 177.7)",
-          "oklch(95% 0.022 177.7)"
-        ]
-      },
-      "shell": {
-        "displayName": "Van roof",
+      "night": {
         "role": "neutral",
+        "displayName": "Night",
         "tonalRamp": [
-          "oklch(15% 0.023 89.0)",
-          "oklch(26% 0.040 89.0)",
-          "oklch(38% 0.052 89.0)",
-          "oklch(49% 0.052 89.0)",
-          "oklch(61% 0.052 89.0)",
-          "oklch(72% 0.052 89.0)",
-          "oklch(84% 0.033 89.0)",
-          "oklch(95% 0.010 89.0)"
+          "oklch(15% 0.0165 279.3)",
+          "oklch(26% 0.0286 279.3)",
+          "oklch(38% 0.0418 279.3)",
+          "oklch(49% 0.0418 279.3)",
+          "oklch(61% 0.0418 279.3)",
+          "oklch(72% 0.0418 279.3)",
+          "oklch(84% 0.0239 279.3)",
+          "oklch(95% 0.0075 279.3)"
         ]
       },
-      "accent": {
-        "displayName": "Amber",
+      "white": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "tonalRamp": [
+          "oklch(15% 0.0047 79.8)",
+          "oklch(26% 0.0081 79.8)",
+          "oklch(38% 0.0118 79.8)",
+          "oklch(49% 0.0118 79.8)",
+          "oklch(61% 0.0118 79.8)",
+          "oklch(72% 0.0118 79.8)",
+          "oklch(84% 0.0068 79.8)",
+          "oklch(95% 0.0021 79.8)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "tonalRamp": [
+          "oklch(15% 0.0132 287.5)",
+          "oklch(26% 0.0229 287.5)",
+          "oklch(38% 0.0335 287.5)",
+          "oklch(49% 0.0335 287.5)",
+          "oklch(61% 0.0335 287.5)",
+          "oklch(72% 0.0335 287.5)",
+          "oklch(84% 0.0191 287.5)",
+          "oklch(95% 0.0060 287.5)"
+        ]
+      },
+      "ember": {
         "role": "primary",
+        "displayName": "Ember",
         "tonalRamp": [
-          "#150800",
-          "#381d00",
-          "#603900",
-          "#805802",
-          "#a57b34",
-          "#c89c57",
-          "#e3c69b",
-          "#f6ede0"
+          "oklch(15% 0.0541 43.5)",
+          "oklch(26% 0.0938 43.5)",
+          "oklch(38% 0.1372 43.5)",
+          "oklch(49% 0.1372 43.5)",
+          "oklch(61% 0.1372 43.5)",
+          "oklch(72% 0.1372 43.5)",
+          "oklch(84% 0.0784 43.5)",
+          "oklch(95% 0.0245 43.5)"
         ]
       },
-      "console": {
-        "displayName": "Plum console",
+      "line": {
         "role": "neutral",
+        "displayName": "Line",
         "tonalRamp": [
-          "#0e0911",
-          "#291f30",
-          "#4a3c53",
-          "#685a72",
-          "#8b7c96",
-          "#ad9eb9",
-          "#d0c6d8",
-          "#f0edf3"
-        ]
-      },
-      "ink": {
-        "displayName": "Cream type",
-        "role": "neutral",
-        "tonalRamp": [
-          "#0e0b05",
-          "#2a2316",
-          "#4a412e",
-          "#695f4c",
-          "#8c826d",
-          "#aea48e",
-          "#d1cabc",
-          "#f0eeea"
-        ]
-      },
-      "muted": {
-        "displayName": "Muted type",
-        "role": "neutral",
-        "tonalRamp": [
-          "#0e0a07",
-          "#2a221b",
-          "#4b4035",
-          "#6a5e53",
-          "#8d8175",
-          "#afa296",
-          "#d1c9c1",
-          "#f1eeeb"
-        ]
-      },
-      "background": {
-        "displayName": "Panel background",
-        "role": "neutral",
-        "tonalRamp": [
-          "#0d0910",
-          "#27212f",
-          "#473e51",
-          "#665b70",
-          "#897e94",
-          "#aa9fb6",
-          "#cec7d6",
-          "#f0edf2"
-        ]
-      },
-      "rule": {
-        "displayName": "Panel divider",
-        "role": "neutral",
-        "tonalRamp": [
-          "#0e090f",
-          "#2a202b",
-          "#4b3d4d",
-          "#6a5a6c",
-          "#8d7d8f",
-          "#af9eb1",
-          "#d1c6d3",
-          "#f1edf1"
-        ]
-      },
-      "keycap": {
-        "displayName": "Driving key",
-        "role": "neutral",
-        "tonalRamp": [
-          "#0f0b03",
-          "#2c230e",
-          "#4d4124",
-          "#6c5f41",
-          "#8f8263",
-          "#b1a383",
-          "#d3cab5",
-          "#f1eee7"
-        ]
-      },
-      "signboard": {
-        "displayName": "Reading signboard",
-        "role": "neutral",
-        "tonalRamp": [
-          "#0d0a0f",
-          "#27212c",
-          "#473f4d",
-          "#655c6c",
-          "#887f8f",
-          "#aaa0b1",
-          "#cec8d3",
-          "#efedf1"
-        ]
-      },
-      "sign-type": {
-        "displayName": "Signboard type",
-        "role": "neutral",
-        "tonalRamp": [
-          "#0e0b05",
-          "#2a2314",
-          "#4b412d",
-          "#6a5f4a",
-          "#8d826b",
-          "#afa38c",
-          "#d1caba",
-          "#f1eee9"
-        ]
-      },
-      "pin-border": {
-        "displayName": "Atlas label and pin outline",
-        "role": "neutral",
-        "tonalRamp": [
-          "#0c0a0e",
-          "#262229",
-          "#454049",
-          "#635e68",
-          "#86808b",
-          "#a8a2ad",
-          "#cdc9d0",
-          "#efeef0"
-        ]
-      },
-      "pin-face": {
-        "displayName": "Atlas diamond",
-        "role": "neutral",
-        "tonalRamp": [
-          "#0e0b05",
-          "#292415",
-          "#49422e",
-          "#68604b",
-          "#8b836d",
-          "#ada48e",
-          "#d0cabb",
-          "#f0eeea"
+          "oklch(15% 0.0145 284.2)",
+          "oklch(26% 0.0252 284.2)",
+          "oklch(38% 0.0368 284.2)",
+          "oklch(49% 0.0368 284.2)",
+          "oklch(61% 0.0368 284.2)",
+          "oklch(72% 0.0368 284.2)",
+          "oklch(84% 0.0210 284.2)",
+          "oklch(95% 0.0066 284.2)"
         ]
       }
     },
     "typographyMeta": {
-      "project-title": {
-        "displayName": "Project title",
-        "purpose": "Clarity project heading in its expanded panel."
+      "display": {
+        "displayName": "Display",
+        "purpose": "Tyler’s name"
       },
-      "stop-title": {
-        "displayName": "Campus title",
-        "purpose": "Stop name at the top of a reading sign."
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings"
       },
-      "route-stop": {
-        "displayName": "Route stop",
-        "purpose": "Destination names and profile name in the route menu."
+      "title": {
+        "displayName": "Title",
+        "purpose": "Employers and education"
+      },
+      "role": {
+        "displayName": "Role",
+        "purpose": "Current job"
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Project descriptions and contact information."
+        "purpose": "Career outcomes and project copy"
       },
-      "stop-body": {
-        "displayName": "Campus description",
-        "purpose": "Short account of the work at a campus."
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation and screen links"
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Demo data caption"
       }
     },
     "shadows": [
       {
-        "name": "Console shadow",
-        "value": "0 3px 8px #281d354f",
-        "purpose": "Lift each control housing above the scene."
+        "name": "Name text shadow",
+        "value": "0 6px 26px #09031b6b",
+        "purpose": "Separate the name from the portrait."
+      }
+    ],
+    "motion": [
+      {
+        "name": "Links",
+        "value": "color .2s, border-color .2s",
+        "purpose": "Show hover state."
       },
       {
-        "name": "Signboard shadow",
-        "value": "2px 4px 7px #3d294744",
-        "purpose": "Lift the reading sign above the campus."
+        "name": "Stars",
+        "value": "glint 4s ease-in-out infinite alternate",
+        "purpose": "Vary the opacity of individual stars."
+      },
+      {
+        "name": "Reduced motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Disable animations, transitions, smooth scrolling and parallax."
       }
     ],
     "breakpoints": [
       {
-        "name": "Narrow keys",
+        "name": "Vertical illustration",
+        "value": "(max-aspect-ratio: 9/10)"
+      },
+      {
+        "name": "Stacked roles",
+        "value": "55rem"
+      },
+      {
+        "name": "Single column",
+        "value": "44rem"
+      },
+      {
+        "name": "Stacked dates",
         "value": "23rem"
       },
       {
-        "name": "Compact atlas labels",
-        "value": "37rem"
-      },
-      {
-        "name": "Full-width driving controls",
-        "value": "46rem"
-      }
-    ],
-    "sourceFiles": [
-      "styles.css",
-      "index.html",
-      "street-view.js",
-      "island-details.js",
-      "coast-van.js",
-      "district.js",
-      "script.js",
-      "map-art.js",
-      "driving.js",
-      "name-blocks.js"
-    ],
-    "motion": [
-      {
-        "name": "Atlas label reveal",
-        "value": "transform 120ms ease-out",
-        "purpose": "Reveal the name from its anchor above the pin. Reduced motion disables the transition."
-      },
-      {
-        "name": "Island motion",
-        "value": "World-space animation",
-        "purpose": "Wind moves plants, pennants and petals. Windmill sails turn, stream glints move and exhibits become more active as the van approaches. Reduced motion holds scene time still."
-      },
-      {
-        "name": "Plaza letter blocks",
-        "value": "Friction-damped rigid bodies",
-        "purpose": "The van and letters exchange momentum. Letters slide and rotate into new resting positions."
+        "name": "Short landscape",
+        "value": "(max-height: 36rem) and (orientation: landscape)"
       }
     ]
   },
   "components": [
     {
-      "name": "Route stop",
+      "name": "Main navigation",
       "kind": "nav",
-      "refersTo": "route-stop",
-      "description": "The expanded Route menu holds Next stop and the list of destinations with their topics.",
-      "html": "<nav class=\"ds-route\" aria-label=\"Route stops\"><a href=\"#google\" aria-current=\"location\"><strong>Google</strong><small>AI Observability</small></a></nav>",
-      "css": ".ds-route{background:var(--console,#382b41);padding:.32rem .9rem .6rem}.ds-route a{position:relative;display:block;padding:.45rem 0 .45rem 1.45rem;color:var(--ink,#fff4dd);text-decoration:none}.ds-route strong{display:block;font:600 1rem/1.23 var(--display,\"Space Grotesk\",sans-serif)}.ds-route small{display:block;color:var(--muted,#d4c7ba);font:.77rem var(--body,\"DM Sans\",sans-serif)}.ds-route a::before{position:absolute;content:\"\";top:.84rem;left:1px;width:7px;height:7px;border:1px solid #c8abba;border-radius:50%}.ds-route a[aria-current]::before{background:var(--accent,#ffd18b);border-color:var(--accent,#ffd18b);outline:1px solid var(--accent,#ffd18b);outline-offset:2px}.ds-route a:is([aria-current],:hover) strong{color:var(--accent,#ffd18b)}.ds-route a:focus-visible{outline:2px solid var(--accent,#ffd18b);outline-offset:2px}"
+      "refersTo": "navigation",
+      "description": "Direct links to the three sections.",
+      "html": "<div class=\"ds-navigation\"><nav aria-label=\"Main\"> <a href=\"#experience\">Experience</a> <a href=\"#project\">Project</a> <a href=\"#contact\">Contact</a> </nav></div>",
+      "css": ".ds-navigation{background:var(--night,#060619);color:var(--white,#fffaf2);font:400 1rem \"DM Sans\",sans-serif;padding:1rem} .ds-navigation :focus-visible{outline:3px solid var(--ember,#ff986c);outline-offset:5px} .ds-navigation a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none;font-weight:500;transition:color .2s,border-color .2s} .ds-navigation a:hover{color:var(--ember,#ff986c)} .ds-navigation nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:clamp(1.5rem,3.6vw,4rem)} @media(max-width:44rem){.ds-navigation a{font-size:.94rem}.ds-navigation nav{gap:2.1rem}} @media(max-width:23rem){.ds-navigation nav{gap:1.25rem}} @media(prefers-reduced-motion:reduce){.ds-navigation *,.ds-navigation *::before{transition:none!important}}"
     },
     {
-      "name": "View switch",
+      "name": "Résumé link",
       "kind": "button",
-      "refersTo": "view-switch",
-      "description": "Corner control for changing between two views of the same island.",
-      "html": "<button class=\"ds-view\" type=\"button\" aria-pressed=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"7\" stroke=\"currentColor\" fill=\"none\"/><circle cx=\"8\" cy=\"8\" r=\"2\" fill=\"currentColor\"/></svg>Full map</button>",
-      "css": ".ds-view{display:inline-flex;gap:.5rem;align-items:center;min-height:44px;padding:.5rem .75rem;border:0;border-radius:10px;background:var(--console,#382b41);color:var(--ink,#fff4dd);font:600 .85rem var(--display,\"Space Grotesk\",sans-serif);box-shadow:var(--shadow,0 3px 8px #281d354f);cursor:pointer}.ds-view:focus-visible{outline:2px solid var(--accent,#ffd18b);outline-offset:2px}"
+      "refersTo": "resume",
+      "description": "Open the résumé in a new tab.",
+      "html": "<div class=\"ds-resume\"><a href=\"files/Tyler_Le_Resume.pdf\" target=\"_blank\" rel=\"noopener\">Resume <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div>",
+      "css": ".ds-resume{background:var(--night,#060619);color:var(--white,#fffaf2);font:400 1rem \"DM Sans\",sans-serif;padding:1rem} .ds-resume :focus-visible{outline:3px solid var(--ember,#ff986c);outline-offset:5px} .ds-resume a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none;font-weight:500;transition:color .2s,border-color .2s} .ds-resume a:hover{color:var(--ember,#ff986c)} .ds-resume svg{width:1em;height:1em;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none} .ds-resume a{gap:.7rem;border:1px solid #fffcf1a6;border-radius:2rem;padding:.65rem 1.25rem} .ds-resume a:hover{border-color:var(--ember,#ff986c)} @media(max-width:44rem){.ds-resume a{padding:.5rem 1rem;font-size:.94rem}} @media(prefers-reduced-motion:reduce){.ds-resume *,.ds-resume *::before{transition:none!important}}"
     },
     {
-      "name": "Driving key",
-      "kind": "button",
-      "refersTo": "drive-key",
-      "description": "The lower-left pad drives forward or reverses relative to the van. Left and right turn the van’s own wheels. Holding a ground point drives toward it, reversing for a point directly behind the van. Tapping the van hops. B or left Ctrl brakes and Space hops.",
-      "html": "<button class=\"ds-key\" type=\"button\">Hop</button>",
-      "css": ".ds-key{min-width:42px;height:36px;padding:.15rem;border:0;border-bottom:3px solid #cbb48d;border-radius:7px;background:#fff0ce;color:var(--console,#382b41);font:600 .8rem/1 var(--display,\"Space Grotesk\",sans-serif);cursor:pointer}.ds-key:is(:hover,:active){background:#ffcd87}.ds-key:active{border-bottom-width:1px;transform:translateY(1px)}.ds-key:focus-visible{outline:2px solid var(--accent,#ffd18b);outline-offset:2px}@media(pointer:coarse) and (min-width:23rem){.ds-key{min-width:44px;height:44px}}"
+      "name": "Career disclosure",
+      "kind": "custom",
+      "refersTo": "employer",
+      "description": "An expandable role in the compact layout.",
+      "html": "<div class=\"ds-employer\"><details open> <summary><strong>Google</strong><span>Software Engineer</span><span class=\"ds-dates\">Dec 2026 – Present</span></summary> <p>I build data pipelines for AI observability.</p> </details></div>",
+      "css": ".ds-employer{background:var(--night,#060619);color:var(--white,#fffaf2);font:400 1rem \"DM Sans\",sans-serif;padding:1rem} .ds-employer :focus-visible{outline:3px solid var(--ember,#ff986c);outline-offset:5px} .ds-employer details{border-block:1px solid var(--line,#343449)} .ds-employer summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto 1.25rem;align-items:center;gap:.4rem .5rem;padding-block:1.25rem} .ds-employer summary::-webkit-details-marker{display:none} .ds-employer strong{font:700 1.22rem var(--display,\"Space Grotesk\",sans-serif);letter-spacing:-.035em} .ds-employer span,.ds-employer p{color:var(--mist,#c0bfd7)} .ds-employer span:first-of-type{grid-row:2;grid-column:1/3} .ds-employer .ds-dates{font-size:.83rem;text-align:right;font-variant-numeric:tabular-nums} .ds-employer summary::after{content:\"\";width:1rem;height:1rem;grid-column:3;grid-row:1/3;justify-self:center;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat} .ds-employer [open] summary::after{background-size:100% 2px,0 0} .ds-employer summary:hover strong,.ds-employer [open] strong,.ds-employer [open] summary::after{color:var(--ember,#ff986c)} .ds-employer p{line-height:1.6;max-width:65ch;margin:0 0 2rem} @media(max-width:23rem){.ds-employer .ds-dates{grid-row:3;grid-column:1/3;text-align:left}} @media(prefers-reduced-motion:reduce){.ds-employer *,.ds-employer *::before{transition:none!important}}"
     },
     {
-      "name": "Roadside reading sign",
-      "kind": "card",
-      "refersTo": "stop-note",
-      "description": "A dark signboard on two short posts holds the date, stop name, role and summary.",
-      "html": "<article class=\"ds-note\"><p class=\"ds-date\">Dec 2026–present</p><h3>Google</h3><p class=\"ds-role\">Software Engineer · AI Observability</p><p>I build data pipelines that help teams understand how their AI systems behave.</p></article>",
-      "css": ".ds-note{position:relative;width:min(17rem,calc(100% - 1.2rem));padding:.9rem 1rem 1rem;background:#362e3c;color:#fff3da;border-radius:3px;border-bottom:5px solid #966d54;box-shadow:2px 4px 7px #3d294744}.ds-note::after{content:\"\";position:absolute;top:100%;left:.9rem;width:calc(100% - 1.8rem);height:.72rem;border-inline:5px solid #9e795e}.ds-note h3{margin:0;font:700 1.22rem/1.15 var(--display,\"Space Grotesk\",sans-serif);text-transform:uppercase;letter-spacing:.055em}.ds-note p{margin:0;font:400 .91rem/1.4 var(--body,\"DM Sans\",sans-serif)}.ds-note .ds-date{margin-bottom:.25rem;color:#f4ce97;font-size:.75rem;font-weight:600}.ds-note .ds-role{margin:.28rem 0 .45rem;color:#e3cdb7;font-size:.8rem;font-weight:700}"
+      "name": "Repository link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "An underlined external link with a diagonal arrow.",
+      "html": "<div class=\"ds-text-link\"><a href=\"https://github.com/tyler-le/clarity-networth\" target=\"_blank\" rel=\"noopener\">View on GitHub <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div>",
+      "css": ".ds-text-link{background:var(--night,#060619);color:var(--white,#fffaf2);font:400 1rem \"DM Sans\",sans-serif;padding:1rem} .ds-text-link :focus-visible{outline:3px solid var(--ember,#ff986c);outline-offset:5px} .ds-text-link a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none;font-weight:500;transition:color .2s,border-color .2s} .ds-text-link a:hover{color:var(--ember,#ff986c)} .ds-text-link svg{width:1em;height:1em;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none} .ds-text-link a{gap:.55em;border-bottom:1px solid var(--ember,#ff986c)} @media(prefers-reduced-motion:reduce){.ds-text-link *,.ds-text-link *::before{transition:none!important}}"
     },
     {
-      "name": "Atlas pin",
+      "name": "Project screen links",
       "kind": "nav",
-      "refersTo": "atlas-pin",
-      "description": "A diamond and a short uppercase name identify a campus. Amber marks the current location.",
-      "html": "<a class=\"ds-pin\" href=\"#google\" aria-current=\"location\"><span>Google</span></a>",
-      "css": ".ds-pin{position:relative;display:grid;place-items:center;width:42px;height:42px;margin-top:1.5rem;color:#fff6e2;text-decoration:none}.ds-pin::before{content:\"\";width:13px;height:13px;background:#fff6de;border:3px solid #302b34;transform:rotate(45deg);box-shadow:0 2px 4px #30253544}.ds-pin span{position:absolute;bottom:calc(50% + 13px);width:max-content;padding:.17rem .48rem;background:#302b34;color:#fff6e2;font:700 .76rem/1.2 var(--display,\"Space Grotesk\",sans-serif);letter-spacing:.06em;text-transform:uppercase;transform-origin:center bottom;transform:scale(0);transition:transform 120ms ease-out}.ds-pin:is(:hover,:focus-visible,[aria-current]) span{transform:scale(1)}.ds-pin[aria-current]::before{background:#ffcc88}.ds-pin:focus-visible::before{outline:3px solid #fff;outline-offset:2px}@media(pointer:coarse){.ds-pin span{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.ds-pin span{transition:none}}"
-    },
-    {
-      "name": "Project preview tab",
-      "kind": "button",
-      "refersTo": "preview-tab",
-      "description": "The active preview label has an amber underline.",
-      "html": "<div class=\"ds-previews\"><button type=\"button\" aria-pressed=\"true\">Net worth</button><button type=\"button\" aria-pressed=\"false\">Cash flow</button></div>",
-      "css": ".ds-previews{display:flex;flex-wrap:wrap;gap:0 .65rem;background:var(--background,#292032)}.ds-previews button{min-height:38px;padding:.2rem 0;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted,#d4c7ba);font:600 .85rem var(--body,\"DM Sans\",sans-serif);cursor:pointer}.ds-previews [aria-pressed=true]{color:var(--accent,#ffd18b);border-bottom-color:currentColor}.ds-previews button:focus-visible{outline:2px solid var(--accent,#ffd18b);outline-offset:2px}"
+      "refersTo": "preview-links",
+      "description": "Underline the currently displayed screenshot.",
+      "html": "<div class=\"ds-preview-links\"><div class=\"ds-previews\" role=\"group\" aria-label=\"Clarity screens\"> <a href=\"images/clarity-networth-demo.png\" aria-current=\"true\">Net worth</a> <a href=\"images/clarity-cash-flow-demo.png\">Cash flow</a> <a href=\"images/clarity-investments-demo.png\">Investments</a> </div></div>",
+      "css": ".ds-preview-links{background:var(--night,#060619);color:var(--white,#fffaf2);font:400 1rem \"DM Sans\",sans-serif;padding:1rem} .ds-preview-links :focus-visible{outline:3px solid var(--ember,#ff986c);outline-offset:5px} .ds-preview-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none;font-weight:500;transition:color .2s,border-color .2s} .ds-preview-links a:hover{color:var(--ember,#ff986c)} .ds-preview-links .ds-previews{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;color:var(--mist,#c0bfd7)} .ds-preview-links a{border-bottom:2px solid transparent} .ds-preview-links a[aria-current]{color:var(--white,#fffaf2);border-color:var(--ember,#ff986c)} @media(max-width:44rem){.ds-preview-links a{font-size:.94rem}} @media(max-width:23rem){.ds-preview-links .ds-previews{gap:1rem}} @media(prefers-reduced-motion:reduce){.ds-preview-links *,.ds-preview-links *::before{transition:none!important}}"
     }
   ],
   "narrative": {
-    "northStar": "A coastal island at blue hour",
-    "overview": "A seafoam cab-over surf van starts beside a freestanding TYLER LE sculpture. A board rides on the shell-colored roof. The van, ribbed harbor beacons and slatted timber benches use original geometry. Poppies flank the plaza’s heavy, cream-faced letter blocks. The van slows as it pushes them. Impacts transfer momentum between blocks, which slide and turn until ground friction brings them to rest in their new positions. Seven original open-air exhibits line a coastal loop road.\n\nThe visitor can leave the pavement, cross a lawn and approach an exhibit from another side. Portfolio text stays inside the game, with destination notes at the exhibits and Tyler’s profile, project, résumé and contact links in the route menu.",
+    "northStar": "The Golden Gate at twilight",
+    "overview": "The bridge in Tyler’s photograph anchors the illustrated bay. Warm light catches the edges of the sculpted portrait and the windows across the water. The same skyline appears after dark behind the contact links.\n\nThe landscape fades into deep indigo beneath the name and role. The reading area keeps that color, with short lines of text and fine rules between employers. Bright ivory lettering and a small orange period connect the headings to the portrait.",
     "keyCharacteristics": [
-      "An oblique camera that follows the van and an orthographic atlas of the same island",
-      "Cream uppercase stop names on enamel teal plaques",
-      "Compact driving controls at the edges of the viewport"
+      "Faceted silhouettes and warm light along the horizon",
+      "Bold geometric headings with an ember period",
+      "Quiet, flat rows that expand in place"
     ],
     "rules": [
       {
-        "name": "The Proximity Rule",
-        "body": "Approaching a stop reveals its information marker. Opening the note takes a separate action.",
-        "section": "components"
+        "name": "The Heading Rule",
+        "body": "End the name and section headings with an ember period. Hide the decorative punctuation from assistive technology.",
+        "section": "typography"
       }
     ],
     "dos": [
-      "Do put navigation and driving controls at the edges so the road ahead stays visible.",
-      "Do keep the route and atlas available to visitors who want to go straight to a stop."
+      "Do check that Tyler’s face and role remain visible at each viewport size.",
+      "Do keep the heading, role and navigation legible when motion is off.",
+      "Do preserve keyboard focus and the shape change on open disclosures."
     ],
     "donts": [
-      "Don't open the career note automatically on arrival."
+      "Don't place navigation or text across the eyes.",
+      "Don't cover career details with an overlay."
     ]
   }
 }
