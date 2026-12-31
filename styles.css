@@ -161,7 +161,7 @@ summary {
 summary::-webkit-details-marker { display: none; }
 summary strong { font-size: clamp(1.35rem, 2.2vw, 1.9rem); letter-spacing: -.035em; }
 summary span:not(.dates) { font-size: 1.06rem; }
-summary .dates { text-align: right; color: var(--mist); font-variant-numeric: tabular-nums; }
+summary .dates { text-align: right; color: var(--mist); font-variant-numeric: tabular-nums; white-space: nowrap; }
 summary::after {
   content: "";
   width: 1rem;
