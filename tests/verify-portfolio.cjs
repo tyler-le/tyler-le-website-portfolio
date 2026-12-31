@@ -52,6 +52,10 @@ async function verify(browser, width, height, mobile, javaScriptEnabled = true) 
       if (javaScriptEnabled) {
         assert.equal(await page.locator('#experience details[open]').count(), 1);
         assert.equal(await page.locator('#experience details[open]').getAttribute('id'), id);
+        await activate('#' + id + ' summary');
+        assert.equal(await page.locator('#experience details[open]').count(), 0);
+        await activate('#' + id + ' summary');
+        assert.equal(await page.locator('#experience details[open]').getAttribute('id'), id);
       }
     }
 

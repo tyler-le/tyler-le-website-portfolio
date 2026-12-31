@@ -11,7 +11,11 @@ function selectRole(selected) {
 for (const role of roles) {
   role.querySelector('summary').addEventListener('click', event => {
     event.preventDefault();
-    selectRole(role);
+    if (role.open) {
+      role.open = false;
+    } else {
+      selectRole(role);
+    }
   });
 }
 window.addEventListener('hashchange', revealRole);
