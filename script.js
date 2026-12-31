@@ -2,7 +2,17 @@
 function revealRole() {
   const target = document.getElementById(location.hash.slice(1));
   const role = target?.closest('details');
-  if (role) role.open = true;
+  if (role) selectRole(role);
+}
+const roles = document.querySelectorAll('#experience details');
+function selectRole(selected) {
+  for (const role of roles) role.open = role === selected;
+}
+for (const role of roles) {
+  role.querySelector('summary').addEventListener('click', event => {
+    event.preventDefault();
+    selectRole(role);
+  });
 }
 window.addEventListener('hashchange', revealRole);
 revealRole();

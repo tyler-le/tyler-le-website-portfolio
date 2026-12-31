@@ -47,9 +47,12 @@ async function verify(browser, width, height, mobile, javaScriptEnabled = true) 
     await page.waitForURL('**/#experience');
     for (const id of ['google', 'coursera', 'amazon', 'general-atomics', 'cardea', 'education']) {
       const entry = page.locator('#' + id);
-      if (await entry.getAttribute('open') !== null) await activate('#' + id + ' summary');
-      await activate('#' + id + ' summary');
+      if (await entry.getAttribute('open') === null) await activate('#' + id + ' summary');
       assert.ok(await entry.locator('p').first().isVisible());
+      if (javaScriptEnabled) {
+        assert.equal(await page.locator('#experience details[open]').count(), 1);
+        assert.equal(await page.locator('#experience details[open]').getAttribute('id'), id);
+      }
     }
 
     await activate('header a[href="#project"]');

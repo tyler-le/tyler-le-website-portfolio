@@ -141,7 +141,7 @@ The cut TL monogram echoes the angles of the hills. The illustrated bust fades i
 ## Components
 
 - **Navigation.** Keep the section names visible. Use an outlined résumé link with a diagonal arrow. Hover changes the label and outline to ember. Keyboard focus uses an ember outline (3px with a 5px offset).
-- **Experience.** Use native disclosures with fine horizontal rules. The current role starts open. Opening a row turns its employer and indicator ember and changes the plus to a minus. Keep other rows available and preserve links to individual roles.
+- **Experience.** Use native disclosures with fine horizontal rules. The current role starts open. Only one job is expanded at a time. Opening a row turns its employer and indicator ember and changes the plus to a minus. Keep other rows available and preserve links to individual roles.
 - **Project preview.** Underline the current screen in ember. Keep each label linked to its image. Display the upper portion in a 3:4 crop that opens the full screenshot. Keep the demo data caption visible.
 - **Text links.** Use a fine ember underline and diagonal arrow for the repository and email address.
 
